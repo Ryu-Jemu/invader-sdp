@@ -15,7 +15,6 @@ import engine.InputManager;
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
  * 
  */
-@SuppressWarnings("serial")
 public class Screen {
 	
 	/** Milliseconds until the screen accepts user input. */

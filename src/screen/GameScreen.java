@@ -19,7 +19,6 @@ import entity.Ship;
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
  * 
  */
-@SuppressWarnings("serial")
 public class GameScreen extends Screen {
 	
 	/** Milliseconds until the screen accepts user input. */

@@ -13,7 +13,6 @@ import engine.Score;
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
  * 
  */
-@SuppressWarnings("serial")
 public class HighScoreScreen extends Screen {
 
 	/** List of past high scores. */

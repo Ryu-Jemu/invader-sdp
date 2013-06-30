@@ -15,7 +15,6 @@ import engine.Score;
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
  * 
  */
-@SuppressWarnings("serial")
 public class ScoreScreen extends Screen {
 
 	/** Milliseconds between changes in user selection. */
