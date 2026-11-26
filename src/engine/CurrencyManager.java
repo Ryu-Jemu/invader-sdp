@@ -63,7 +63,6 @@ public final class CurrencyManager {
     /**
      * Add an amount of gem to the current gem.
      */
-    // Team-Ctrl-S(Currency)
     public void addGem(int amount) throws IOException {
         int current_gem = fileManager.loadGem();
         amount += current_gem;
@@ -73,7 +72,6 @@ public final class CurrencyManager {
     /**
      * Consume as much gem as the amount you have (cannot spend more than you currently have).
      */
-    // Team-Ctrl-S(Currency)
     public boolean spendGem(int amount) throws IOException {
         int current_gem = fileManager.loadGem();
         if (amount <= current_gem) {
@@ -86,7 +84,6 @@ public final class CurrencyManager {
         }
     }
 
-    // Team-Ctrl-S(Currency)
     public int getGem() throws IOException {
         return fileManager.loadGem();
     }

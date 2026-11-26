@@ -18,11 +18,11 @@ public class Globals {
     /** Max fps of current screen. */
     public static final int FPS = 60;
     /** Max lives. */
-    public static final int MAX_LIVES = 3; // TEAM CLOVER: Fixed MAX_LIVES from public to public for usage in achievement
+    public static final int MAX_LIVES = 3; // Public: read by achievements
     /** Levels between extra life. */
     public static final int EXTRA_LIFE_FRECUENCY = 3;
     /** Total number of levels. */
-    public static final int NUM_LEVELS = 7; // TEAM CLOVER : Fixed NUM_LEVELS from publicd to public for usage in achievement
+    public static final int NUM_LEVELS = 7; // Public: read by achievements
     /** Difficulty settings for level 1. */
     public static final GameSettings SETTINGS_LEVEL_1 =
             new GameSettings(5, 4, 60, 2000, 1);
@@ -106,9 +106,6 @@ public class Globals {
 
     public static void severe(String msg){
         getLogger().severe(msg);
-    }
-    public static void warn(String msg){
-        getLogger().warning(msg);
     }
     public static void info(String msg){
         getLogger().info(msg);

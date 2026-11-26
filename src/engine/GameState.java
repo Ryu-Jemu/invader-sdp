@@ -2,34 +2,31 @@ package engine;
 
 /**
  * Implements an object that stores the state of the game between levels.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class GameState {
 
 	/** Current game level. */
 	private int level;
 	/** Current score. */
-	public int score; // TEAM CLOVER : Changed score from private to public for usage in achievement
+	public int score; // Public: read by achievements
 	/** Lives currently remaining. */
-	public int livesRemaining; // TEAM CLOVER : Changed livesRemaining from private to public for usage in achievement
+	public int livesRemaining; // Public: read by achievements
 	/** Lives currently remaining for Player 2. */
 	public int livestwoRemaining;
 	/** Bullets shot until now. */
 	private int bulletsShot;
 	/** Ships destroyed until now. */
-	public int shipsDestroyed; // TEAM CLOVER : Changed shipsDestroyed from private to public for usage in achievement
+	public int shipsDestroyed; // Public: read by achievements
 	/** Accuracy until now. */
 	public float accuracy;
-	// Soomin Lee / TeamHUD
 	/** Total time to play. */
 	private int playTime;
 	/** Current coin **/
-	// Team-Ctrl-S(Currency)
 	private int coin;
 	/** Current gem **/
-	// Team-Ctrl-S(Currency)
 	private int gem;
 	/** Current hitCount **/
 	private int hitCount;
@@ -55,15 +52,14 @@ public class GameState {
 	 *            Ships destroyed until now.
 	 * @param accuracy
 	 * 			  Accuracy until now.
-	 * Soomin Lee / TeamHUD
 	 * @param playTime
 	 * 	          Total time to play.
 	 * @param coin
-	 * 			  Current coin. // Team-Ctrl-S(Currency)
+	 * 			  Current coin.
 	 * @param gem
-	 * 			  Current gem. // Team-Ctrl-S(Currency)
+	 * 			  Current gem.
 	 * @param hitCount
-	 * 		   Current hitCount. // Team-Ctrl-S(Currency)
+	 * 		   Current hitCount.
 	 */
 	public GameState(final int level, final int score,
 					 final int livesRemaining, final int livestwoRemaining, final int bulletsShot,
@@ -76,10 +72,10 @@ public class GameState {
 		this.shipsDestroyed = shipsDestroyed;
 		this.accuracy = accuracy;
 		this.playTime = playTime;
-		this.coin = coin; // Team-Ctrl-S(Currency)
-		this.gem = gem; // Team-Ctrl-S(Currency)
-		this.hitCount = hitCount; // Ctrl-S
-		this.coinItemsCollected = coinItemsCollected; // Ctrl-S
+		this.coin = coin;
+		this.gem = gem;
+		this.hitCount = hitCount;
+		this.coinItemsCollected = coinItemsCollected;
 		this.totalDistance += playerDistance;
 	}
 
@@ -132,7 +128,6 @@ public class GameState {
 	}
 
 	/**
-	 * Soomin Lee / TeamHUD
 	 * @return the playTime
 	 */
 	public final int getTime() { return playTime; }
@@ -140,7 +135,6 @@ public class GameState {
 	/**
 	 * @return the coin
 	 */
-	// Team-Ctrl-S(Currency)
 	public final int getCoin() {
 		return coin;
 	}
@@ -148,7 +142,6 @@ public class GameState {
 	/**
 	 * @return the gem
 	 */
-	// Team-Ctrl-S(Currency)
 	public final int getGem() {
 		return gem;
 	}
@@ -156,13 +149,11 @@ public class GameState {
 	/**
 	 * @return the hitCount
 	 */
-	// Team-Ctrl-S(Currency)
 	public final int getHitCount() { return hitCount; }
 
 	/**
 	 * @return the coinItemsCollected
 	 */
-	// Team-Ctrl-S(Currency)
 	public int getCoinItemsCollected() { return coinItemsCollected; }
 
 	public final int getTotalDistance() { return totalDistance; }

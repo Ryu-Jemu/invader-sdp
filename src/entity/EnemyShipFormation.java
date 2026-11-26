@@ -136,7 +136,7 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 		this.shooters = new ArrayList<EnemyShip>();
 		this.shipCount = 0;
 		SpriteType spriteType = null;
-		int hp=1;// Edited by Enemy
+		int hp=1;
 		Random rand= new Random();
 		int n = rand.nextInt(2);
 		if(n%2==1){ isCircle=true;
@@ -162,7 +162,7 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 				double angle = 2* PI * i / this.nShipsHigh;
 
 				if (i / (float) this.nShipsHigh < PROPORTION_C)
-					if (shipCount == (nShipsHigh*1)+1 ||shipCount == (nShipsHigh*3)+1) //Edited by Enemy
+					if (shipCount == (nShipsHigh*1)+1 ||shipCount == (nShipsHigh*3)+1)
 						spriteType = SpriteType.ExplosiveEnemyShip1;
 					else if (i / (float) this.nShipsHigh < PROPORTION_C)
 						spriteType = SpriteType.EnemyShipC1;
@@ -179,11 +179,11 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 				}
 
 				if(shipCount == nShipsHigh*(nShipsWide/2))
-					hp = 2; // Edited by Enemy, It just an example to insert EnemyShip that hp is 2.
+					hp = 2; // Example: an enemy ship with 2 hp.
 
-				column.add(new EnemyShip(x, y, spriteType,hp,this.enemyShips.indexOf(column),i));// Edited by Enemy
+				column.add(new EnemyShip(x, y, spriteType,hp,this.enemyShips.indexOf(column),i));
 				this.shipCount++;
-				hp = 1;// Edited by Enemy
+				hp = 1;
 			}
 		}
 
@@ -203,7 +203,7 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 
 	/**
 	 * Associates the formation to a given screen.
-	 * 
+	 *
 	 * @param newScreen
 	 *            Screen to attach.
 	 */
@@ -214,7 +214,6 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 	/**
 	 * Updates the position of the ships.
 	 */
-
 	public void update() {
 		if(this.shootingCooldown == null) {
 			this.shootingCooldown = Core.getVariableCooldown(shootingInterval,
@@ -365,26 +364,26 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 	 * Shoots a bullet downwards.
 	 *
 	 */
-	public final void shoot() { // Edited by Enemy
+	public final void shoot() {
 		// For now, only ships in the bottom row are able to shoot.
-		if (!shooters.isEmpty()) { // Added by team Enemy
+		if (!shooters.isEmpty()) {
 			int index = (int) (random() * this.shooters.size());
 			EnemyShip shooter = this.shooters.get(index);
 			if (this.shootingCooldown.checkFinished()) {
 				this.shootingCooldown.reset();
 				SoundManager.playES("Enemy_Gun_Shot_1_ES");
-				PiercingBulletPool.getPiercingBullet( // Edited by Enemy
+				PiercingBulletPool.getPiercingBullet(
 						shooter.getPositionX() + shooter.width / 2,
 						shooter.getPositionY(),
 						BULLET_SPEED,
-						0); // Edited by Enemy
+						0);
 			}
 		}
 	}
 
 	/**
 	 * Gets the ship on a given column that will be in charge of shooting.
-	 * 
+	 *
 	 * @param column
 	 *            Column to search.
 	 * @return New shooter ship.
@@ -433,7 +432,7 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 
 	/**
 	 * Returns an iterator over the ships in the formation.
-	 * 
+	 *
 	 * @return Iterator over the enemy ships.
 	 */
 	@Override
@@ -449,14 +448,10 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 
 	/**
 	 * Checks if there are any ships remaining.
-	 * 
+	 *
 	 * @return True when all ships have been destroyed.
 	 */
 	public final boolean isEmpty() {
 		return this.shipCount <= 0;
-	}
-
-	public final void BecomeCircle(boolean iscircle){
-		this.isCircle=iscircle;
 	}
 }

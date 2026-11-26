@@ -49,15 +49,11 @@ class ShipTest {
         ship.setPosition(125, 150);
         gameScreen.updatePlayerDistance();
         int lastLocation = gameScreen.getPlayerDistance();
-        //System.out.println("Initial Position X: " + ship.getPositionX() + ", Y: " + ship.getPositionY());
-        //System.out.println("Initial Distance: " + gameScreen.getPlayerDistance());
 
         //Test 1
         ship.setPosition(155, 190);
         gameScreen.updatePlayerDistance();
         int currentLocation1 = gameScreen.getPlayerDistance();
-        //System.out.println("Moved Position X: " + ship.getPositionX() + ", Y: " + ship.getPositionY());
-        //System.out.println("Calculated Distance: " + gameScreen.getPlayerDistance());
         int expectedDistance = (int) Math.sqrt(30 * 30 + 40 * 40);
         int calculatedDistance1 = currentLocation1 - lastLocation;
         assertEquals(expectedDistance, calculatedDistance1);
@@ -67,8 +63,6 @@ class ShipTest {
         ship.setPosition(150, 178);
         gameScreen.updatePlayerDistance();
         int currentLocation2 = gameScreen.getPlayerDistance();
-        //System.out.println("Moved Position X: " + ship.getPositionX() + ", Y: " + ship.getPositionY());
-        //System.out.println("Calculated Distance: " + gameScreen.getPlayerDistance());
         int expectedDistance2 = (int) Math.sqrt(5 * 5 + 12 * 12);
         int calculateDistance2 = currentLocation2 - lastLocation;
         assertEquals(expectedDistance2, calculateDistance2);

@@ -146,17 +146,6 @@ public final class ShipUpgradeManager {
         fileManager.saveUpgradeStatus(properties);
     }
 
-    /**
-     * Reset all upgrades to their default values.
-     *
-     * @throws IOException In case of saving problems.
-     */
-    public void resetUpgrades() throws IOException {
-        Properties properties = fileManager.loadDefaultUpgradeStatus();
-        fileManager.saveUpgradeStatus(properties);
-    }
-
-    // --- produce inventory team ---
 
     // Methods for bullet Number
 

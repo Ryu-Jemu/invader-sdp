@@ -2,9 +2,9 @@ package engine;
 
 /**
  * Implements an object that stores a single game's difficulty settings.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class GameSettings {
 
@@ -22,7 +22,7 @@ public class GameSettings {
 
 	/**
 	 * Constructor.
-	 * 
+	 *
 	 * @param formationWidth
 	 *            Width of the level's enemy formation.
 	 * @param formationHeight
@@ -32,7 +32,7 @@ public class GameSettings {
 	 * @param shootingFrecuency
 	 *            Frecuency of enemy shootings, +/- 30%.
 	 * @param wavesNumber
-	 * 				Number of waves in the level (Added by the Level Design team)
+	 * 				Number of waves in the level
 	 */
 	public GameSettings(final int formationWidth, final int formationHeight,
 			final int baseSpeed, final int shootingFrecuency, final int wavesNumber) {
@@ -41,7 +41,6 @@ public class GameSettings {
 		this.baseSpeed = baseSpeed;
 		this.shootingFrecuency = shootingFrecuency;
 
-		/** Added by the Level Design team **/
 		this.wavesNumber = wavesNumber;
 	}
 
@@ -74,7 +73,6 @@ public class GameSettings {
 	}
 
 	/**
-	 * Added by the Level Design team
 	 * @return the wavesNumber
 	 */
 	public final int getWavesNumber() {

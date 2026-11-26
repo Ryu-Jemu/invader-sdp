@@ -24,7 +24,7 @@ class PlayerGrowth {
 	//Constructor to set initial values
 	public PlayerGrowth() {//  Base shooting delay is 750ms
 		ResetBulletSpeed();
-		// CtrlS: set player growth based on upgrade_status.properties
+		// set player growth based on upgrade_status.properties
 		try {
 			moveSpeed = Globals.getUpgradeManager().getMovementSpeed();
 			shootingDelay = Globals.getUpgradeManager().getAttackSpeed();
@@ -57,7 +57,6 @@ class PlayerGrowth {
 	}
 
 	// reset bullet speed
-	//Edit by inventory
 	public static void ResetBulletSpeed(){
 		bulletSpeed = -4;
 	}
@@ -80,14 +79,6 @@ class PlayerGrowth {
 	//  Returns current shooting delay
 	public int getShootingDelay() {
 		return this.shootingDelay;
-	}
-
-	// Prints player stats (for debugging)
-	public void printStats() {
-		System.out.println("Health: " + this.health);
-		System.out.println("MoveSpeed: " + this.moveSpeed);
-		System.out.println("BulletSpeed: " + this.bulletSpeed);
-		System.out.println("ShootingDelay: " + this.shootingDelay + "ms");
 	}
 }
 /**
@@ -163,9 +154,8 @@ public class Ship extends Entity {
 	 * @param positionY
 	 *            Initial position of the ship in the Y axis.
 	 */
-	//Edit by Enemy
 	public Ship(final int positionX, final int positionY, final Color color) {
-		super(positionX, positionY - 50, 13 * 2, 8 * 2, color); // add by team HUD
+		super(positionX, positionY - 50, 13 * 2, 8 * 2, color);
 		setClassName("Ship");
 		this.spriteType = SpriteType.Ship;
 
@@ -189,7 +179,7 @@ public class Ship extends Entity {
 	 */
 	public final void moveRight() {
 		this.positionX += growth.getMoveSpeed(); //  Use PlayerGrowth for movement speed
-	} //Edit by Enemy
+	}
 
 
 	/**
@@ -198,7 +188,7 @@ public class Ship extends Entity {
 	 */
 	public final void moveLeft() {
 		this.positionX -= growth.getMoveSpeed(); // Use PlayerGrowth for movement speed
-	} //Edit by Enemy
+	}
 
 	public void setPosition(int x, int y) {
 		this.positionX = x;
@@ -223,7 +213,6 @@ public class Ship extends Entity {
 	 *
 	 * You can set Number of enemies the bullet can pierce at here.
 	 */
-	//Edit by Enemy and Inventory
 	public final boolean shoot() {
 
 		if (this.shootingCooldown.checkFinished()) {
@@ -327,7 +316,6 @@ public class Ship extends Entity {
 	 *
 	 * @return True if the ship is currently destroyed.
 	 */
-
 	public final boolean isPlayDestroyAnimation() {
 		return !this.destructionCooldown.checkFinished();
 	}
@@ -347,27 +335,22 @@ public class Ship extends Entity {
 	 * 스탯을 증가시키는 메서드들 (PlayerGrowth 클래스 사용)
 	 * Methods to increase stats (using PlayerGrowth)
 	 */
-
 	// Increases health
-	//Edit by Enemy
 	public void increaseHealth(int increment) {
 		growth.increaseHealth(increment);
 	}
 
 	//  Increases movement speed
-	//Edit by Enemy
 	public void increaseMoveSpeed() {
 		growth.increaseMoveSpeed(shipUpgradeStatus.getSpeedIn());
 	}
 
 	// Increases bullet speed
-	//Edit by Enemy
 	public void increaseBulletSpeed() {
 		growth.increaseBulletSpeed(shipUpgradeStatus.getBulletSpeedIn());
 	}
 
 	//  Decreases shooting delay
-	//Edit by Enemy
 	public void decreaseShootingDelay() {
 		growth.decreaseShootingDelay(shipUpgradeStatus.getSuootingInIn());
 		System.out.println(growth.getShootingDelay());
@@ -395,7 +378,7 @@ public class Ship extends Entity {
 
 	public PlayerGrowth getPlayerGrowth() {
 		return growth;
-	}	// Team Inventory(Item)]
+	}
 
 	public void subtractHealth(){
 		this.playDestroyAnimation();
@@ -403,7 +386,6 @@ public class Ship extends Entity {
 		getLogger().info("Hit on player ship, " + this.health
 				+ " lives remaining.");
 
-		// Sound Operator
 		if (this.health == 0){
 			SoundManager.playShipDieSounds();
 		}

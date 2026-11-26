@@ -28,7 +28,7 @@ public class PiercingBullet extends Bullet {
     public PiercingBullet(final int positionX, final int positionY, final int speed, int piercingCount) {
         super(positionX, positionY, speed);  // Piercing bullets do not use isPiercing flag anymore.
         this.piercingCount = piercingCount;
-        setSprite();    // team Inventory
+        setSprite();
     }
 
     /**
@@ -56,7 +56,7 @@ public class PiercingBullet extends Bullet {
 
         // Remove when out of screen
         if (getPositionY() < Globals.GAME_SCREEN_SEPARATION_LINE_HEIGHT
-                || getPositionY() > screen.getHeight()-70) // ko jesung / HUD team
+                || getPositionY() > screen.getHeight()-70)
             remove();
     }
 
@@ -68,7 +68,7 @@ public class PiercingBullet extends Bullet {
             while((ship = (Ship)screen.findEntityByClassname(ship, "Ship")) != null){
                 if (checkCollision(ship) && !screen.isLevelFinished()) {
                     remove();
-                    if (!ship.isDestroyed() && !ship.isPlayDestroyAnimation() && !ship.isBarrierActive()) {	// team Inventory
+                    if (!ship.isDestroyed() && !ship.isPlayDestroyAnimation() && !ship.isBarrierActive()) {
                         ship.subtractHealth();
                     }
                     return;

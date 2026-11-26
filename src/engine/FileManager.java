@@ -23,9 +23,9 @@ import engine.DrawManager.SpriteType;
 
 /**
  * Manages files used in the application.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public final class FileManager {
 
@@ -37,7 +37,7 @@ public final class FileManager {
 	private static final String FONT_PATH = "fonts/PressStart2P-Regular.ttf";
 	/** Max number of high scores. */
 	private static final int MAX_SCORES = 7;
-	/** Max number of recent recorded scores / Team Clove */
+	/** Max number of recent recorded scores*/
 	private static final int MAX_RECORD = 10;
 
 	/**
@@ -49,7 +49,7 @@ public final class FileManager {
 
 	/**
 	 * Returns shared instance of FileManager.
-	 * 
+	 *
 	 * @return Shared instance of FileManager.
 	 */
 	protected static FileManager getInstance() {
@@ -60,7 +60,7 @@ public final class FileManager {
 
 	/**
 	 * Loads sprites from disk.
-	 * 
+	 *
 	 * @param spriteMap
 	 *            Mapping of sprite type and empty boolean matrix that will
 	 *            contain the image.
@@ -102,7 +102,7 @@ public final class FileManager {
 
 	/**
 	 * Loads a font of a given size.
-	 * 
+	 *
 	 * @param size
 	 *            Point size of the font.
 	 * @return New font.
@@ -137,7 +137,7 @@ public final class FileManager {
 	/**
 	 * Returns the application default scores if there is no user high scores
 	 * file.
-	 * 
+	 *
 	 * @return Default high scores.
 	 * @throws IOException
 	 *             In case of loading problems.
@@ -175,7 +175,7 @@ public final class FileManager {
 	/**
 	 * Loads high scores from file, and returns a sorted list of pairs score -
 	 * value.
-	 * 
+	 *
 	 * @return Sorted list of scores - players.
 	 * @throws IOException
 	 *             In case of loading problems.
@@ -230,7 +230,7 @@ public final class FileManager {
 
 	/**
 	 * Saves user high scores to disk.
-	 * 
+	 *
 	 * @param highScores
 	 *            High scores to save.
 	 * @throws IOException
@@ -289,7 +289,6 @@ public final class FileManager {
 	 * @throws IOException
 	 *             In case of loading problems.
 	 * Method for implement Recent score
-	 * Team Clover
 	 */
 	private List<Score> loadDefaultRecentScores() throws IOException {
 		List<Score> recentScores = new ArrayList<Score>();
@@ -340,7 +339,6 @@ public final class FileManager {
 	 *             In case of loading problems.
 	 *
 	 * Method for implement Recent score
-	 * Team Clove
 	 */
 	public List<Score> loadRecentScores() throws IOException {
 
@@ -398,7 +396,6 @@ public final class FileManager {
 				bufferedReader.close();
 		}
 
-		//Collections.sort(recentScores);
 		return recentScores;
 	}
 
@@ -410,9 +407,7 @@ public final class FileManager {
 	 * @throws IOException
 	 *             In case of loading problems.
 	 * Method for implement Recent score
-	 * Team Clove
 	 */
-
 	public void saveRecentScores(final List<Score> recentScores)
 			throws IOException {
 		OutputStream outputStream = null;
@@ -586,7 +581,6 @@ public final class FileManager {
 	 * 				In case of saving problems.
 	 *
 	 */
-	// Team Clove
     public void saveUserData(final List<Statistics> playerStatistics) throws IOException {
 		Properties properties = new Properties();
 		OutputStream outputStream = null;
@@ -602,7 +596,6 @@ public final class FileManager {
 
             File staticsFile = new File(staticsPath);
 
-			//logger.info(" Saving Player Statistic.");
 
             if (!staticsFile.exists())
 				staticsFile.createNewFile();
@@ -638,7 +631,6 @@ public final class FileManager {
 	 * @throws IOException
 	 * 				In case of loading problems.
 	 */
-	// Team Clove
 	public Statistics loadUserData() throws IOException {
 		Properties properties = new Properties();
 		InputStream inputStream = null;
@@ -671,7 +663,6 @@ public final class FileManager {
 			if(properties.getProperty("distance") == null){
 				logger.warning("Failed to load distance." + properties.toString());
 			}
-			//logger.info("Loading Player Statistic.");
 
 			int highestLevel = Integer.parseInt(properties.getProperty("highestLevel"));
 			int totalBulletsShot = Integer.parseInt(properties.getProperty("totalBulletsShot"));
@@ -708,7 +699,6 @@ public final class FileManager {
 	 * @throws IOException
 	 * 				In case of loading problems.
 	 */
-	// Team Clove
 	public Statistics loadDefaultUserData() throws IOException {
 		Properties properties = new Properties();
 		InputStream inputStream = null;
@@ -750,7 +740,6 @@ public final class FileManager {
 	 * @throws IOException
 	 *             In case of saving problems.
 	 */
-
 	public void saveCoin(final int coin) throws IOException {
 		String jarPath = FileManager.class.getProtectionDomain().getCodeSource().getLocation().getPath();
 		jarPath = URLDecoder.decode(jarPath, "UTF-8");
@@ -819,24 +808,10 @@ public final class FileManager {
 		if (!currencyFile.exists())
 			currencyFile.createNewFile();
 
-		// If the file was empty, add the new coin as the first line and the new gem as the second line
-		/*
-		if (currencyFile.length() == 0) {
-			try (BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(
-					new FileOutputStream(currencyFile), Charset.forName("UTF-8")))) {
-				bufferedWriter.write(EncryptionSupport.encrypt("0"));
-				bufferedWriter.newLine();
-				bufferedWriter.write(EncryptionSupport.encrypt("0"));
-				bufferedWriter.newLine();
-			}
-		}
-		 */
-
 		try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(
 				new FileInputStream(currencyFile), Charset.forName("UTF-8")))) {
 			logger.info("Loading user's coin.");
 			String amount = bufferedReader.readLine();
-			//coin = Integer.parseInt(EncryptionSupport.decrypt(amount));
 
 			if(amount == null)
 				coin = 0;
@@ -855,7 +830,6 @@ public final class FileManager {
 	 * @throws IOException
 	 * 			   In case of saving problems.
 	 */
-	// Team-Ctrl-S(Currency)
 	public void saveGem(final int gem) throws IOException {
 		String jarPath = FileManager.class.getProtectionDomain().getCodeSource().getLocation().getPath();
 		jarPath = URLDecoder.decode(jarPath, "UTF-8");
@@ -911,7 +885,6 @@ public final class FileManager {
 	 * @throws IOException
 	 * 			   In case of loading problems.
 	 */
-	// Team-Ctrl-S(Currency)
 	public int loadGem() throws IOException {
 		int gem;
 		String jarPath = FileManager.class.getProtectionDomain().getCodeSource().getLocation().getPath();
@@ -944,7 +917,6 @@ public final class FileManager {
 
 			bufferedReader.readLine(); // Ignore first(coin) line
 			String amount = bufferedReader.readLine();
-			//gem = Integer.parseInt(EncryptionSupport.decrypt(amount));
 			if(amount == null)
 				gem = 0;
 			else
@@ -1071,7 +1043,6 @@ public final class FileManager {
 				defaultProperties.setProperty("movement_speed", "2");
 				defaultProperties.setProperty("bullet_num", "1");
 
-				//inventory team
 				defaultProperties.setProperty("speed_LevelCount", "1");
 				defaultProperties.setProperty("Coin_LevelCount", "1");
 				defaultProperties.setProperty("attack_LevelCount", "1");

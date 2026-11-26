@@ -37,19 +37,18 @@ public class DrawManager {
 	/** Graphics context. */
 	private static Graphics graphics;
 	/** Buffer Graphics. */
-	public static Graphics backBufferGraphics;	// Modifying Access Restrictor to public - Lee Hyun Woo
+	public static Graphics backBufferGraphics; // Modifying Access Restrictor to public
 	/** Buffer image. */
 	private static BufferedImage backBuffer;
 	/** Normal sized font. */
-	public static Font fontRegular;  // Modifying Access Restrictor to public - Lee Hyun Woo
+	public static Font fontRegular; // Modifying Access Restrictor to public
 	/** Normal sized font properties. */
-	public static FontMetrics fontRegularMetrics; // Modifying Access Restrictor to public - Lee Hyun Woo
+	public static FontMetrics fontRegularMetrics; // Modifying Access Restrictor to public
 	/** Big sized font. */
 	private static Font fontBig;
 	/** Big sized font properties. */
 	private static FontMetrics fontBigMetrics;
 
-	/** ###TEAM INTERNATIONAL ### */
 	private Background background;
 	private BufferedImage backgroundImage;
 
@@ -80,19 +79,19 @@ public class DrawManager {
 		/** Third enemy ship - second form. */
 		EnemyShipC2,
 		/** First explosive enemy ship - first form. */
-		ExplosiveEnemyShip1, // Edited by Enemy
+		ExplosiveEnemyShip1,
 		/** First explosive enemy ship - second form. */
-		ExplosiveEnemyShip2, // Edited by Enemy
+		ExplosiveEnemyShip2,
 		/** Bonus ship. */
 		EnemyShipSpecial,
 		/** Destroyed enemy ship. */
 		Explosion,
-		/**HEART Graphics Produced by Nice HUD Team*/
-		Heart, // Please have the Nice HUD team fix it. - Enemy team
+		/** Heart graphics. */
+		Heart,
 		/**Item*/
-		Item, // by enemy team
+		Item,
 		/**Boss*/
-		Boss, // by enemy team
+		Boss,
 		/** Player Lives. */
 		/** Item */
     	ItemHeart,
@@ -102,14 +101,12 @@ public class DrawManager {
 		ItemBomb,
 		ItemBarrier,
 		ItemFeverTime,
-		// Produced by Starter Team
 
-        // Produced by Starter Team
 		/** coin */
 		Coin,
 		/** add sign */
 		AddSign,
-		/** Gem - Added by CtrlS */
+		/** Gem. */
 		Gem,
         ItemSpeedUp, ItemSpeedSlow, Obstacle
 
@@ -119,7 +116,6 @@ public class DrawManager {
 	* Private constructor.
 	*
 	* Modifying Access Restrictor to public
-	* - HUDTeam - LeeHyunWoo
 	*/
 	public DrawManager() {
 		fileManager = Globals.getFileManager();
@@ -128,7 +124,7 @@ public class DrawManager {
 
 		try {
 			spriteMap = new LinkedHashMap<SpriteType, boolean[][]>();
-			spriteMap.put(SpriteType.Obstacle, new boolean[12][12]); // by Level Design Team
+			spriteMap.put(SpriteType.Obstacle, new boolean[12][12]);
 			spriteMap.put(SpriteType.Ship, new boolean[13][8]);
 			spriteMap.put(SpriteType.ShipDestroyed, new boolean[13][8]);
 			spriteMap.put(SpriteType.Bullet, new boolean[3][5]);
@@ -139,16 +135,15 @@ public class DrawManager {
 			spriteMap.put(SpriteType.EnemyShipB2, new boolean[12][8]);
 			spriteMap.put(SpriteType.EnemyShipC1, new boolean[12][8]);
 			spriteMap.put(SpriteType.EnemyShipC2, new boolean[12][8]);
-			spriteMap.put(SpriteType.ExplosiveEnemyShip1, new boolean[12][8]); // Edited by Enemy
-			spriteMap.put(SpriteType.ExplosiveEnemyShip2, new boolean[12][8]); // Edited by Enemy
+			spriteMap.put(SpriteType.ExplosiveEnemyShip1, new boolean[12][8]);
+			spriteMap.put(SpriteType.ExplosiveEnemyShip2, new boolean[12][8]);
 			spriteMap.put(SpriteType.EnemyShipSpecial, new boolean[16][7]);
 			spriteMap.put(SpriteType.Explosion, new boolean[13][7]);
 			spriteMap.put(SpriteType.Heart, new boolean[13][8]);
-			spriteMap.put(SpriteType.Boss, new boolean[24][16]); // by Enemy team
-			spriteMap.put(SpriteType.Coin, new boolean[5][5]); // by Starter Team
-			spriteMap.put(SpriteType.AddSign, new boolean[5][5]); // by Starter Team
-			spriteMap.put(SpriteType.Gem, new boolean[7][6]); // CtrlS: res/graphics, line 20
-			// by Item team
+			spriteMap.put(SpriteType.Boss, new boolean[24][16]);
+			spriteMap.put(SpriteType.Coin, new boolean[5][5]);
+			spriteMap.put(SpriteType.AddSign, new boolean[5][5]);
+			spriteMap.put(SpriteType.Gem, new boolean[7][6]); // res/graphics, line 20
 			spriteMap.put(SpriteType.ItemHeart, new boolean[7][5]);
 			spriteMap.put(SpriteType.ItemBarrier, new boolean[9][10]);
 			spriteMap.put(SpriteType.ItemBomb, new boolean[7][9]);
@@ -216,9 +211,6 @@ public class DrawManager {
 
 		fontRegularMetrics = backBufferGraphics.getFontMetrics(fontRegular);
 		fontBigMetrics = backBufferGraphics.getFontMetrics(fontBig);
-
-		// drawBorders(screen);
-		// drawGrid(screen);
 	}
 
 	/**
@@ -265,53 +257,6 @@ public class DrawManager {
 	}
 
 	/**
-	 * For debugging purpouses, draws the canvas borders.
-	 *
-	 * @param screen
-	 *            Screen to draw in.
-	 */
-	@SuppressWarnings("unused")
-	private void drawBorders(final Screen screen) {
-		backBufferGraphics.setColor(Color.GREEN);
-		backBufferGraphics.drawLine(0, 0, screen.getWidth() - 1, 0);
-		backBufferGraphics.drawLine(0, 0, 0, screen.getHeight() - 1);
-		backBufferGraphics.drawLine(screen.getWidth() - 1, 0,
-				screen.getWidth() - 1, screen.getHeight() - 1);
-		backBufferGraphics.drawLine(0, screen.getHeight() - 1,
-				screen.getWidth() - 1, screen.getHeight() - 1);
-	}
-
-	/**
-	 * For debugging purpouses, draws a grid over the canvas.
-	 *
-	 * @param screen
-	 *            Screen to draw in.
-	 */
-	@SuppressWarnings("unused")
-	private void drawGrid(final Screen screen) {
-		backBufferGraphics.setColor(Color.DARK_GRAY);
-		for (int i = 0; i < screen.getHeight() - 1; i += 2)
-			backBufferGraphics.drawLine(0, i, screen.getWidth() - 1, i);
-		for (int j = 0; j < screen.getWidth() - 1; j += 2)
-			backBufferGraphics.drawLine(j, 0, j, screen.getHeight() - 1);
-	}
-
-	/**
-	 * Draws current score on screen.
-	 *
-	 * @param screen
-	 *            Screen to draw on.
-	 * @param score
-	 *            Current score.
-	 */
-	public void drawScore(final Screen screen, final int score) {
-		backBufferGraphics.setFont(fontRegular);
-		backBufferGraphics.setColor(Color.WHITE);
-		String scoreString = String.format("%04d", score);
-		backBufferGraphics.drawString(scoreString, screen.getWidth() - 60, 25);
-	}
-
-	/**
 	 * Draws number of remaining lives on screen.
 	 *
 	 * @param screen
@@ -322,7 +267,6 @@ public class DrawManager {
 	public void drawLives(final Screen screen, final int lives) {
 		backBufferGraphics.setFont(fontRegular);
 		backBufferGraphics.setColor(Color.WHITE);
-//		backBufferGraphics.drawString(Integer.toString(lives), 20, 25);
 
 		Entity heart = new Entity(0, 0, 13 * 2, 8 * 2, Color.RED) {
 
@@ -393,29 +337,27 @@ public class DrawManager {
 		String highScoresString = "High scores";
 		String exitString = "exit";
 		String merchant = "Merchant";
-		String bulletCountString = String.format("bullet count up"); // Starter
-		String shipSpeedString = String.format("ship speed up"); // Starter
-		String attackSpeedString = String.format("attack speed up"); // Starter
-		String coinGainString = String.format("coin gain up"); // Starter
+		String bulletCountString = String.format("bullet count up");
+		String shipSpeedString = String.format("ship speed up");
+		String attackSpeedString = String.format("attack speed up");
+		String coinGainString = String.format("coin gain up");
 		String merchantState = merchant;
 		String scoreString = "";
 
-        AddSign addSign = new AddSign();
 
-
-		// Play (Starter)
+		// Play
 		if (option == 2 && option2 == 0)
 			backBufferGraphics.setColor(Color.CYAN);
 		else if (option == 2 && option2 == 1)
 			backBufferGraphics.setColor(Color.MAGENTA);
 		else
 			backBufferGraphics.setColor(Color.WHITE);
-		if (option2 == 1) {mode = twoPlayerModeString;} // 2 player mode (Starter), default: 1 player mode
+		if (option2 == 1) {mode = twoPlayerModeString;} // 2 player mode, default: 1 player mode
 		if (option == 2) {mode = "<- " + mode + " ->";}
 		drawCenteredRegularString(screen, mode, screen.getHeight()
 				/ 4 * 2); // adjusted Height
 
-		// High scores (Starter)
+		// High scores
 		if (option == 3 && scoreOption == 0)
 			backBufferGraphics.setColor(Color.GREEN);
 		else if(option == 3 && scoreOption == 1)
@@ -459,16 +401,6 @@ public class DrawManager {
 
 		drawCenteredRegularString(screen, merchantState, screen.getHeight()
 				/ 4 * 2 + fontRegularMetrics.getHeight() * 4);
-		/*drawEntity(addSign, screen.getWidth()/2 + 50, screen.getHeight()
-				/ 4 * 2 + fontRegularMetrics.getHeight() * 6 - 12);*/
-
-        // Record scores (Team Clove)
-//        if (option == 5)
-//            backBufferGraphics.setColor(Color.GREEN);
-//        else
-//            backBufferGraphics.setColor(Color.WHITE);
-//        drawCenteredRegularString(screen, RecentRecord, screen.getHeight()
-//                / 4 * 2 + fontRegularMetrics.getHeight() * 6); // adjusted Height
 		//Collections
 		if (option == 5)
 			backBufferGraphics.setColor(Color.GREEN);
@@ -477,7 +409,7 @@ public class DrawManager {
 		drawCenteredRegularString(screen, Collections, screen.getHeight()
 				/ 4 * 2 + fontRegularMetrics.getHeight() * 6);
 
-        // Exit (Starter)
+        // Exit
 		if (option == 0)
 			backBufferGraphics.setColor(Color.GREEN);
 		else
@@ -500,7 +432,6 @@ public class DrawManager {
 	 * @param accuracy
 	 *            Total accuracy.
 	 */
-
 	// Ctrl S - add Coin String
 	public void drawResults(final Screen screen, final int score,
 							final int livesRemaining, final int shipsDestroyed,
@@ -547,7 +478,7 @@ public class DrawManager {
 	 * @param nameCharSelected
 	 *            Current character selected for modification.
 	 */
-	// Ctrl-S : move to lower position
+	// move to lower position
 	public void drawNameInput(final Screen screen, final char[] name,
 							  final int nameCharSelected) {
 		String newRecordString = "New Record!";
@@ -595,7 +526,6 @@ public class DrawManager {
 	 * @param acceptsInput
 	 *            If the screen accepts input.
 	 */
-	// CtrlS
 	public void drawGameEnd(final Screen screen, final boolean acceptsInput, boolean isGameClear) {
 		String gameEndString = isGameClear ? "Game Clear" : "Game Over";
 		String continueOrExitString =
@@ -644,7 +574,6 @@ public class DrawManager {
 	 *
 	 * @param screen
 	 *            Screen to draw on.
-	 * Team Clove
 	 */
 	public void drawRecordMenu(final Screen screen) {
 		String recentScoreString = "Recent Records";
@@ -774,7 +703,6 @@ public class DrawManager {
 	 *            Screen to draw on.
 	 * @param recentScores
 	 *            List of recent scores.
-	 * Team Clove
 	 */
 	public void drawRecentScores(final Screen screen,
 								 final List<Score> recentScores) {
@@ -965,7 +893,6 @@ public class DrawManager {
 	 * @param height
 	 * 				Height of the drawing.
 	 *
-	 * 		//Clove
 	 */
 	public void drawRightedRegularString(final Screen screen,
 										 final String string, final int width, final int height) {
@@ -1035,7 +962,7 @@ public class DrawManager {
 		backBufferGraphics.setColor(Color.GREEN);
 		if (number >= 4)
 			// Adjust the numbers here to match the appropriate boss levels.
-			if (level == 3) { // Edited by team Enemy // ex) (level == 3 || level == 6 || level == 9)
+			if (level == 3) { // ex) (level == 3 || level == 6 || level == 9)
 				drawCenteredBigString(screen, "BOSS",
 						screen.getHeight() / 2 + fontBigMetrics.getHeight() / 3);
 			} else if (!bonusLife) {
@@ -1056,7 +983,6 @@ public class DrawManager {
 					+ fontBigMetrics.getHeight() / 3);
 	}
 
-	// Ctrl-S
 	/**
 	 * Show ReceiptScreen
 	 *
@@ -1065,7 +991,6 @@ public class DrawManager {
 	 * @param roundState
 	 *            State of one game round
 	 */
-
 	public void drawReceipt(final Screen screen, final RoundState roundState, final GameState gameState) {
 		String stageScoreString = "Stage Score";
 		String totalScoreString = "Total Score : ";
@@ -1131,8 +1056,8 @@ public class DrawManager {
 	 */
 	public void drawCurrentCoin(final Screen screen , final int coin) {
 		Coin coinImage = new Coin();
-		int coinX = 10; //Starter edited
-		int coinY = 7; //Adjust the y position value - Starter
+		int coinX = 10;
+		int coinY = 7; // Adjust the y position value
 		drawEntity(coinImage, coinX, coinY);
 		backBufferGraphics.setFont(fontRegular);
 		backBufferGraphics.setColor(Color.WHITE);
@@ -1141,18 +1066,16 @@ public class DrawManager {
 
 	public void drawCurrentGem(final Screen screen , final int gem) {
 		Gem gemImage = new Gem();
-		int coinX = 10; //Starter edited
-		int coinY = 24; //Adjust the y position value - Starter
+		int coinX = 10;
+		int coinY = 24; // Adjust the y position value
 		drawEntity(gemImage, coinX, coinY);
 		backBufferGraphics.setFont(fontRegular);
 		backBufferGraphics.setColor(Color.WHITE);
 		backBufferGraphics.drawString(Integer.toString(gem), coinX + gemImage.getWidth() + 10, 35);
 	}
 	/**
-	* ### TEAM INTERNATIONAL ###
 	* Background draw and update method
 	*/
-
 	public void loadBackground(int levelNumber) {
 		background = Background.getInstance();
 		// I still have no clue how relative pathing or class pathing works
@@ -1174,7 +1097,6 @@ public class DrawManager {
 	}
 
 	/**
-	* ### TEAM INTERNATIONAL ###
 	*
 	* Wave draw method
 	* **/
@@ -1206,7 +1128,6 @@ public class DrawManager {
 	 * @param screen
 	 *			  Screen to draw on.
 	 *
-	 * HUD Team - Jo Minseo
 	 */
 	public void drawItem(final Screen screen){
 		//Bomb

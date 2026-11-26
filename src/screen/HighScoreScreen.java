@@ -10,9 +10,9 @@ import engine.SoundManager;
 
 /**
  * Implements the high scores screen, it shows player records.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class HighScoreScreen extends Screen {
 
@@ -21,7 +21,7 @@ public class HighScoreScreen extends Screen {
 
 	/**
 	 * Constructor, establishes the properties of the screen.
-	 * 
+	 *
 	 * @param width
 	 *            Screen width.
 	 * @param height
@@ -34,7 +34,6 @@ public class HighScoreScreen extends Screen {
 
 		this.returnCode = 1;
 
-		// Sound Operator
 		SoundManager.playBGM("highScore_bgm");
 
 		try {
@@ -46,7 +45,7 @@ public class HighScoreScreen extends Screen {
 
 	/**
 	 * Starts the action.
-	 * 
+	 *
 	 * @return Next screen code.
 	 */
 	public final int run() {

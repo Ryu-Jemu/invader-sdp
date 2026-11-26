@@ -61,13 +61,11 @@ public class CollectionsScreen extends Screen {
         if (inputManager.isKeyDown(KeyEvent.VK_LEFT)
                 && this.inputDelay.checkFinished() && !checkArrow) {
             Globals.getCollectionManager().setCollectionsScreenCode((collectionsScreenCode + 8) % 9);
-            //System.out.println("Activate LEFT" + CollectionsScreenCode);
             checkArrow = true;
         }
         else if (inputManager.isKeyDown(KeyEvent.VK_RIGHT)
                 && this.inputDelay.checkFinished() && !checkArrow) {
             Globals.getCollectionManager().setCollectionsScreenCode((collectionsScreenCode + 1) % 9);
-            //System.out.println("Activate RIGHT" + CollectionsScreenCode);
             checkArrow = true;
         }
 

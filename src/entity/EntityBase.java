@@ -11,11 +11,7 @@ import lombok.Setter;
 public abstract class EntityBase {
 
 	public int entIndex = -1;
-	/*
-		BACKGROUND = 0,
-		HUD = 1,
-		OBJECT = 2
-	 */
+	// Layers: BACKGROUND = 0, HUD = 1, OBJECT = 2
 	public int layer = 2;
 	public String className = "EntityBase";
 

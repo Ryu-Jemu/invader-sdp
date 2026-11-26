@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Logger;
 
-import engine.Statistics; //Team Clove
+import engine.Statistics;
 import engine.*;
 import entity.NumberOfBullet;
 
@@ -15,9 +15,9 @@ import static screen.GameScreen.goToTitle;
 
 /**
  * Implements the score screen.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class ScoreScreen extends Screen {
 
@@ -29,7 +29,7 @@ public class ScoreScreen extends Screen {
 	private static final int FIRST_CHAR = 65;
 	/** Code of last mayus character. */
 	private static final int LAST_CHAR = 90;
-	/** Maximum number of recent scores / Team Clover */
+	/** Maximum number of recent scores*/
 	private static final int MAX_RECENT_SCORE_NUM = 10;
 
 	/** Current score. */
@@ -51,31 +51,31 @@ public class ScoreScreen extends Screen {
 	/** Time between changes in user selection. */
 	private Cooldown selectionCooldown;
 	/** Total coin earned this game */
-	private int coin; // Team-Ctrl-S(Currency)
-	/** User's Final Reached Level */ //Team Clove
+	private int coin;
+	/** User's Final Reached Level */
 	private int level;
 
 	/** List of user recent scores */
-	private List<Score> recentScore; // Team Clove
+	private List<Score> recentScore;
 	/** To symbolize current score is always the most recent score. value is always true */
-	private final boolean isRecentScore = true; // Team Clove
+	private final boolean isRecentScore = true;
 
-	private Statistics statistics; //Team Clove
+	private Statistics statistics;
 
 	private Statistics collections;
 	private List<Statistics> collectionsList = new ArrayList<>();
 
-	private long playTime; //Team Clove
+	private long playTime;
 
-	private GameState gameState; // Team-Ctrl-S(Currency)
+	private GameState gameState;
 
-	private boolean isGameClear; // CtrlS
+	private boolean isGameClear;
 
 	private int totalDistance;
 
 	/**
 	 * Constructor, establishes the properties of the screen.
-	 * 
+	 *
 	 * @param width
 	 *            Screen width.
 	 * @param height
@@ -98,11 +98,11 @@ public class ScoreScreen extends Screen {
 		this.nameCharSelected = 0;
 		this.selectionCooldown = Core.getCooldown(SELECTION_TIME);
 		this.selectionCooldown.reset();
-		this.coin = gameState.getCoin(); // Team-Ctrl-S(Currency)
-		this.gameState = gameState; // Team-Ctrl-S(Currency)
-		this.level = gameState.getLevel(); //Team Clove
-		this.statistics = new Statistics(); //Team Clove
-		this.isGameClear = this.health > 0 && this.level > 7; // CtrlS
+		this.coin = gameState.getCoin();
+		this.gameState = gameState;
+		this.level = gameState.getLevel();
+		this.statistics = new Statistics();
+		this.isGameClear = this.health > 0 && this.level > 7;
 		this.totalDistance = gameState.getTotalDistance();
 
 		try {
@@ -115,7 +115,7 @@ public class ScoreScreen extends Screen {
 		} catch (IOException e) {
 			logger.warning("Couldn't load high scores!");
 		}
-		try {																			// Team Clove added Exception
+		try {
 			this.recentScore = Globals.getFileManager().loadRecentScores();
 		} catch (IOException e) {
 			logger.warning("Couldn't load recent scores!");
@@ -132,7 +132,7 @@ public class ScoreScreen extends Screen {
 
 	/**
 	 * Starts the action.
-	 * 
+	 *
 	 * @return Next screen code.
 	 */
 	public final int run() {
@@ -157,10 +157,10 @@ public class ScoreScreen extends Screen {
 				}
 				if (this.isGameClear) {
 					saveGem();
-				} // CtrlS
-				saveCoin(); // Team-Ctrl-S(Currency)
-				saveStatistics(); //Team Clove
-				saveRecentScore(); // Team Clove
+				}
+				saveCoin();
+				saveStatistics();
+				saveRecentScore();
 				saveCollections();
 			} else if (inputManager.isKeyDown(KeyEvent.VK_SPACE)) {
 				// Play again.
@@ -171,10 +171,10 @@ public class ScoreScreen extends Screen {
 				}
 				if (this.isGameClear) {
 					saveGem();
-				} // CtrlS
-				saveCoin(); // Team-Ctrl-S(Currency)
-				saveStatistics(); //Team Clove
-				saveRecentScore(); // Team Clove
+				}
+				saveCoin();
+				saveStatistics();
+				saveRecentScore();
 				saveCollections();
 			}
 
@@ -226,7 +226,6 @@ public class ScoreScreen extends Screen {
 	}
 
 	/** Saves the score as a recent score.
-	 *  Team Clove
 	 */
 	private void saveRecentScore() {
 		recentScore.add(new Score(null, score));
@@ -242,7 +241,6 @@ public class ScoreScreen extends Screen {
 	/**
 	 *  Saves the Player's Statistics
 	 */
-
 	private void saveStatistics(){
 		try{
 			statistics.checkAndUpdateStreak();
@@ -267,7 +265,6 @@ public class ScoreScreen extends Screen {
 	/**
 	 * Saves the coin into currency file
 	 */
-	// Team-Ctrl-S(Currency)
 	private void saveCoin() {
 		try {
 			Globals.getCurrencyManager().addCoin(coin);
@@ -280,7 +277,6 @@ public class ScoreScreen extends Screen {
 	/**
 	 * Saves the gem into currency file
 	 */
-	// CtrlS
 	private void saveGem() {
 		try {
 			Globals.getCurrencyManager().addGem(1);
@@ -295,7 +291,7 @@ public class ScoreScreen extends Screen {
 	 */
 	protected void draw() {
 
-		drawManager.drawGameEnd(this, this.inputDelay.checkFinished(), this.isGameClear); // CtrlS
+		drawManager.drawGameEnd(this, this.inputDelay.checkFinished(), this.isGameClear);
 		drawManager.drawResults(this, this.score, this.health,
 				this.shipsDestroyed, (float) this.gameState.getHitCount()
 						/ this.bulletsShot, this.gameState, this.totalDistance);

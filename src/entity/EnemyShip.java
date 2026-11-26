@@ -27,11 +27,10 @@ public class EnemyShip extends Entity {
 	/** Point value of a type C enemy. */
 	private static final int C_TYPE_POINTS = 30;
 	/** Point value of a type Explosive enemy. */
-	private static final int EXPLOSIVE_TYPE_POINTS = 50; //Edited by Enemy
+	private static final int EXPLOSIVE_TYPE_POINTS = 50;
 	/** Point value of a bonus enemy. */
 	private static final int BONUS_TYPE_POINTS = 100;
 
-    // Added by team Enemy
     /** EnemyShip's health point
      * -- SETTER --
      *  Setter for the Hp of the Enemy ship.
@@ -40,8 +39,7 @@ public class EnemyShip extends Entity {
      * 			New hp of the Enemy ship.
      */
 	@Getter @Setter
-    private int hp; // Add by team Enemy
-    // Add by team Enemy
+    private int hp;
     /** EnemyShip's Initial x-coordinate
      * -- GETTER --
      *  Getter for the Initial x-coordinate of this EnemyShip.
@@ -49,8 +47,7 @@ public class EnemyShip extends Entity {
      * @return Initial x-coordinate of the ship.
      **/
 	@Getter
-    private int x; // Add by team Enemy
-    // Add by team Enemy
+    private int x;
     /** EnemyShip's Initial y=coordinate
      * -- GETTER --
      *  Getter for the Initial y-coordinate of this EnemyShip.
@@ -58,7 +55,7 @@ public class EnemyShip extends Entity {
      * @return Initial x-coordinate of the ship.
      **/
 	@Getter
-    private int y; // Add by team Enemy
+    private int y;
 
 	/** Cooldown between sprite changes. */
 	private Cooldown animationCooldown;
@@ -91,18 +88,16 @@ public class EnemyShip extends Entity {
 	 * @param spriteType
 	 *            Sprite type, image corresponding to the ship.
 	 */
-
-
 	public EnemyShip(final int positionX, final int positionY,
-			final SpriteType spriteType, int hp,int x, int y) {// Edited by Enemy
+			final SpriteType spriteType, int hp,int x, int y) {
 		super(positionX, positionY, 12 * 2, 8 * 2, getColorByHP(hp));
 
-		this.hp = hp;// Add by team Enemy
+		this.hp = hp;
 		this.spriteType = spriteType;
 		this.animationCooldown = Core.getCooldown(500);
 		this.isDestroyed = false;
-		this.x = x; // Add by team enemy
-		this.y = y; // Add by team enemy
+		this.x = x;
+		this.y = y;
 		this.speedMultiplier=1.0; // default 1.0
 		this.defaultSpeedMultiplier = 1.0;
 
@@ -119,7 +114,7 @@ public class EnemyShip extends Entity {
 			case EnemyShipC2:
 				this.pointValue = C_TYPE_POINTS;
 				break;
-			case ExplosiveEnemyShip1: //Edited by Enemy
+			case ExplosiveEnemyShip1:
 			case ExplosiveEnemyShip2:
 				super.setColor(new Color(237, 28, 36)); //set ExplosiveEnemyShip Color
 				this.pointValue = EXPLOSIVE_TYPE_POINTS;
@@ -144,12 +139,12 @@ public class EnemyShip extends Entity {
 		super(-32, 60, 16 * 2, 7 * 2, Color.RED);
 		setClassName("EnemyShip");
 
-		this.hp = 1; // Add by team Enemy
+		this.hp = 1;
 		this.spriteType = SpriteType.EnemyShipSpecial;
 		this.isDestroyed = false;
 		this.pointValue = BONUS_TYPE_POINTS;
-		this.x = -2;  // Add by team Enemy
-		this.y = -2; // Add by team Enemy
+		this.x = -2;
+		this.y = -2;
 
 		this.shipType = 1;
 		this.explosionCooldown = Core.getCooldown(Globals.GAME_SCREEN_BONUS_SHIP_EXPLOSION);
@@ -177,7 +172,7 @@ public class EnemyShip extends Entity {
 	 *            Distance to move in the Y axis.
 	 */
 	public final void move(final int distanceX, final int distanceY) {
-		this.positionX += distanceX * this.getSpeedMultiplier(); // team Inventory
+		this.positionX += distanceX * this.getSpeedMultiplier();
 		this.positionY += distanceY;
 	}
 
@@ -210,10 +205,10 @@ public class EnemyShip extends Entity {
 				case EnemyShipC2:
 					this.spriteType = SpriteType.EnemyShipC1;
 					break;
-				case ExplosiveEnemyShip1: //Edited by Enemy
+				case ExplosiveEnemyShip1:
 					this.spriteType = SpriteType.ExplosiveEnemyShip2;
 					break;
-				case ExplosiveEnemyShip2: //Edited by Enemy
+				case ExplosiveEnemyShip2:
 					this.spriteType = SpriteType.ExplosiveEnemyShip1;
 					break;
 				default:

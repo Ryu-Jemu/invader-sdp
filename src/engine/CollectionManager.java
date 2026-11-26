@@ -214,15 +214,6 @@ public class CollectionManager {
     public void AddCollectionAchievementTypes(int i) throws IOException {
         achievementTypes[i]++;
         collection.setAchievementsArray(achievementTypes);
-
-        /*
-        try {
-            Globals.getFileManager().saveCollections(collection);
-            logger.info("Collection achievements saved successfully.");
-        } catch (IOException e) {
-            logger.warning("Failed to save collections: " + e.getMessage());
-        }
-         */
     }
 
     public int getAchievementIndex(AchievementType type, int requiredValue) {

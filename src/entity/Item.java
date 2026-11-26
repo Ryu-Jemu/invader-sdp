@@ -84,17 +84,13 @@ public class Item extends Entity {
         this.positionY += this.speed;
         GameScreen screen = (GameScreen)Globals.getCurrentScreen();
 
-        /*
-        Test remove condition
-         */
+        // Test remove condition
         if (getPositionY() > screen.getHeight()) {
             remove();
         }
 
 
-        /*
-        Test collision
-         */
+        // Test collision
         Ship ship = null;
         while((ship = (Ship) screen.findEntityByClassname(ship, "Ship")) != null){
             if (checkCollision(ship)) {
@@ -142,7 +138,6 @@ public class Item extends Entity {
                 remove();
 
                 String itemLog = getSpriteType().toString().toLowerCase().substring(4);
-                // Sound Operator
                 if (itemLog.equals("coin")){
                     SoundManager.playES("item_coin");
                 }
@@ -150,7 +145,7 @@ public class Item extends Entity {
                 if (!itemLog.equals("coin")) {
                     Core.getLogger().info("get " + itemLog + " item");   // Change log for each item
                 }
-                // CtrlS: Count coin
+                // Count coin
                 if (getSpriteType() == DrawManager.SpriteType.ItemCoin) screen.coinItemsCollected++;
                 Core.getLogger().info("coin: " + screen.coinItemsCollected);
             }

@@ -6,9 +6,9 @@ import engine.DrawManager.SpriteType;
 
 /**
  * Implements a bullet that moves vertically up or down.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class Bullet extends Entity {
 	/**
@@ -32,7 +32,7 @@ public class Bullet extends Entity {
 	 */
 	/**
 	 * Constructor, establishes the bullet's properties.
-	 * 
+	 *
 	 * @param positionX
 	 *            Initial position of the bullet in the X axis.
 	 * @param positionY
@@ -44,9 +44,7 @@ public class Bullet extends Entity {
 	public Bullet(final int positionX, final int positionY, final int speed) {
 		super(positionX, positionY, 3 * 2, 5 * 2, Color.WHITE);
 		setClassName("Bullet");
-		// CtrlS
 		this.checkCount = true;
-		// CtrlS
 		this.speed = speed;
 		setSprite();
 	}
@@ -62,7 +60,7 @@ public class Bullet extends Entity {
 
 	/**
 	 * Setter of the speed of the bullet.
-	 * 
+	 *
 	 * @param speed
 	 *            New speed of the bullet.
 	 */
@@ -72,7 +70,7 @@ public class Bullet extends Entity {
 
 	/**
 	 * Getter for the speed of the bullet.
-	 * 
+	 *
 	 * @return Speed of the bullet.
 	 */
 	public final int getSpeed() {

@@ -73,7 +73,6 @@ public class Frame extends JFrame {
 	 * 
 	 * @return Frame height.
 	 */
-
 	public final int getHeight() {
 		return this.height;
 	}

@@ -17,9 +17,9 @@ import engine.Globals;
 
 /**
  * Implements the game screen, where the action happens.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class GameScreen extends Screen {
 
@@ -31,7 +31,6 @@ public class GameScreen extends Screen {
 	/** Formation of enemy ships. */
 	@Getter
 	private EnemyShipFormation enemyShipFormation;
-    // Team Inventory(Item)
     /** Player's ship1. */
 	@Getter
     protected Ship ship1;
@@ -41,7 +40,6 @@ public class GameScreen extends Screen {
 	private Cooldown enemyShipSpecialCooldown;
 	/** Time from finishing the level to screen change. */
     protected Cooldown screenFinishedCooldown;
-    // Team Inventory(Item)
 	private int playerDistance = 0;
 	private int lastPlaterX;
 	private int lastPlaterY;
@@ -74,7 +72,6 @@ public class GameScreen extends Screen {
 	/** Checks if a bonus life is received. */
 	private boolean bonusLife;
 	/**
-	* Added by the Level Design team
 	* Counts the number of waves destroyed
 	* **/
     protected int waveCounter;
@@ -86,7 +83,6 @@ public class GameScreen extends Screen {
 	// --- OBSTACLES
 	private Cooldown obstacleSpawnCooldown; //control obstacle spawn speed
 
-	// Soomin Lee / TeamHUD
 	/** Moment the user starts to play */
 	private long playStartTime;
 	/** Total time to play */
@@ -94,21 +90,20 @@ public class GameScreen extends Screen {
 	/** Play time on previous levels */
 	private int playTimePre = 0;
 
-	// Team-Ctrl-S(Currency)
 	/** Total coin **/
     protected int coin;
 	/** Total gem **/
     protected int gem;
-	/** Total hitCount **/		//CtrlS
+	/** Total hitCount **/
     public int hitCount;
-	/** Unique id for shot of bullets **/ //CtrlS
+	/** Unique id for shot of bullets **/
     public int fire_id;
 	/** Set of fire_id **/
 	public Set<Integer> processedFireBullet;
 
-	Statistics statistics; //Team Clove
+	Statistics statistics;
 
-	/** CtrlS: Count the number of coin collected in game */
+	/** Count the number of coin collected in game */
     public int coinItemsCollected;
 	private DrawManagerImpl drawManagerImpl;
 
@@ -146,30 +141,28 @@ public class GameScreen extends Screen {
 		this.bulletsShot = gameState.getBulletsShot();
 		this.shipsDestroyed = gameState.getShipsDestroyed();
 		this.accuracy = gameState.getAccuracy();
-		this.feverTimeItem = new FeverTimeItem(); // team Inventory
-		this.speedItem = new SpeedItem();   // team Inventory
-		this.coin = gameState.getCoin(); // Team-Ctrl-S(Currency)
-		this.gem = gameState.getGem(); // Team-Ctrl-S(Currency)
-		this.hitCount = gameState.getHitCount(); //CtrlS
-		this.fire_id = 0; //CtrlS - fire_id means the id of bullet that shoot already. It starts from 0.
-		this.processedFireBullet = new HashSet<>(); //CtrlS - initialized the processedFireBullet
+		this.feverTimeItem = new FeverTimeItem();
+		this.speedItem = new SpeedItem();
+		this.coin = gameState.getCoin();
+		this.gem = gameState.getGem();
+		this.hitCount = gameState.getHitCount();
+		this.fire_id = 0; // fire_id is the id of the last bullet fired. It starts from 0.
+		this.processedFireBullet = new HashSet<>(); // Bullets already counted as hits
 		goToTitle = false;
 		isPaused = false;
 
 		/**
-		* Added by the Level Design team
 		*
 		* Sets the wave counter
 		* **/
 		this.waveCounter = 1;
 
-		// Soomin Lee / TeamHUD
 		this.playTime = gameState.getTime();
-		this.statistics = new Statistics(); //Team Clove
-		this.coinItemsCollected = gameState.getCoinItemsCollected(); // CtrlS
+		this.statistics = new Statistics();
+		this.coinItemsCollected = gameState.getCoinItemsCollected();
 		this.totalDistance = gameState.getTotalDistance();
 
-		this.ship1 = new Ship(this.width / 2, this.height - 30, Color.RED); // add by team HUD
+		this.ship1 = new Ship(this.width / 2, this.height - 30, Color.RED);
 		this.ship1.setKEY_LEFT(KeyEvent.VK_LEFT);
 		this.ship1.setKEY_RIGHT(KeyEvent.VK_RIGHT);
 		this.ship1.setKEY_SHOOT(KeyEvent.VK_ENTER);
@@ -217,7 +210,6 @@ public class GameScreen extends Screen {
 		this.inputDelay = Core.getCooldown(Globals.GAME_SCREEN_INPUT_DELAY);
 		this.inputDelay.reset();
 
-		// Soomin Lee / TeamHUD
 		this.playStartTime = gameStartTime + Globals.GAME_SCREEN_INPUT_DELAY;
 		this.playTimePre = playTime;
 
@@ -280,12 +272,6 @@ public class GameScreen extends Screen {
 					goToTitle = true;
 					this.returnCode = 1;
 					this.isRunning = false;
-					/*
-					try {
-						Statistics.getInstance().addPlayedGameNumber(1);
-					} catch (IOException e) {
-						Globals.getLogger().warning("Failed to update played game count: " + e.getMessage());
-					}*/
 				}
 				else if(option == 1 && inputManager.isKeyJustPressed(KeyEvent.VK_SPACE) && isDrawWarning){
 					isDrawWarning = false;
@@ -316,7 +302,6 @@ public class GameScreen extends Screen {
 					&& this.enemyShipSpecialCooldown.checkFinished()) {
 				this.enemyShipSpecial = new EnemyShip();
 				this.enemyShipSpecialCooldown.reset();
-				//Sound Operator
 				
 				SoundManager.playES("UFO_come_up");
 				this.logger.info("A special ship1 appears");
@@ -327,7 +312,7 @@ public class GameScreen extends Screen {
 				this.logger.info("The special ship1 has escaped");
 			}
 
-			this.speedItem.update();         // team Inventory
+			this.speedItem.update();
 			this.feverTimeItem.update();
 
 			int previousRemainingEnemies = getRemainingEnemies();
@@ -352,8 +337,8 @@ public class GameScreen extends Screen {
 		}
 
 		/**
-		* Added by the Level Design team and edit by team Enemy
-		* Changed the conditions for the game to end  by team Enemy
+		*
+		* Changed the conditions for the game to end
 		*
 		* Counts and checks if the number of waves destroyed match the intended number of waves for this level
 		* Spawn another wave
@@ -378,12 +363,11 @@ public class GameScreen extends Screen {
 		checkGameEnd();
 
 		if (this.levelFinished && this.screenFinishedCooldown.checkFinished()) {
-			//this.logger.info("Final Playtime: " + playTime + " seconds");    //clove
 			if(level == Globals.NUM_LEVELS){
 				AchievementManager.getInstance().checkAchievement(AchievementType.LIVES, ship1.getHealth());
 			}
 			AchievementManager.getInstance().checkAchievement(AchievementType.SCORE, score);
-			try { //Team Clove
+			try {
 				statistics.comDistance(this.totalDistance);
 				statistics.comHighestLevel(level);
 				statistics.addBulletShot(bulletsShot);
@@ -405,8 +389,8 @@ public class GameScreen extends Screen {
 
 	protected void checkGameEnd() {
 		/**
-		 * Wave counter condition added by the Level Design team*
-		 * Changed the conditions for the game to end  by team Enemy
+		 * Wave counter condition
+		 * Changed the conditions for the game to end
 		 *
 		 * Checks if the intended number of waves for this level was destroyed
 		 * **/
@@ -447,40 +431,36 @@ public class GameScreen extends Screen {
 				? (float) ship1.getDoubleTapCooldown().getRemainingTime() / ship1.getDoubleTapCooldown().getTotalDuration()
 				: 0;
 		int remainingSeconds = (int)Math.ceil((float) ship1.getDoubleTapCooldown().getRemainingTime());
-		/** ### TEAM INTERNATIONAL ### */
 		drawManager.drawBackground(backgroundMoveRight, backgroundMoveLeft);
 		this.backgroundMoveRight = false;
 		this.backgroundMoveLeft = false;
 
 		DrawManagerImpl.drawRect(0, 0, this.width, Globals.GAME_SCREEN_SEPARATION_LINE_HEIGHT, Color.BLACK);
-		DrawManagerImpl.drawRect(0, this.height - 70, this.width, 70, Color.BLACK); // by Saeum Jung - TeamHUD
+		DrawManagerImpl.drawRect(0, this.height - 70, this.width, 70, Color.BLACK);
 
 		super.draw();
 
-		DrawManagerImpl.drawSpeed(this, ship1.getSpeed()); // Ko jesung / HUD team
-		DrawManagerImpl.drawSeparatorLine(this,  this.height-65); // Ko jesung / HUD team
+		DrawManagerImpl.drawSpeed(this, ship1.getSpeed());
+		DrawManagerImpl.drawSeparatorLine(this,  this.height-65);
 
 
 		// Interface.
-//		drawManager.drawScore(this, this.score);    //clove -> edit by jesung ko - TeamHUD(to udjust score)
-//		drawManager.drawScore(this, this.score); // by jesung ko - TeamHUD
-        DrawManagerImpl.drawScore2(this, this.score); // by jesung ko - TeamHUD
+        DrawManagerImpl.drawScore(this, this.score);
 		drawManager.drawLives(this, ship1.getHealth());
 		drawManager.drawHorizontalLine(this, Globals.GAME_SCREEN_SEPARATION_LINE_HEIGHT - 1);
-		DrawManagerImpl.drawRemainingEnemies(this, getRemainingEnemies()); // by HUD team SeungYun
+		DrawManagerImpl.drawRemainingEnemies(this, getRemainingEnemies());
 		DrawManagerImpl.drawLevel(this, this.level);
 		DrawManagerImpl.drawBulletSpeed(this, ship1.getBulletSpeed());
 		// Call the method in DrawManagerImpl - Lee Hyun Woo TeamHud
 		DrawManagerImpl.drawTime(this, this.playTime);
-		// Call the method in DrawManagerImpl - Soomin Lee / TeamHUD
-		drawManager.drawItem(this); // HUD team - Jo Minseo
+		// Call the method in DrawManagerImpl
+		drawManager.drawItem(this);
 		DrawManagerImpl.drawCooldownCircle(this, this.getWidth() - 30, 60, cooldownPercentage, remainingSeconds);
 		DrawManagerImpl.drawPlayerDistance(this, getPlayerDistance());
 
 
 
 
-		// Soomin Lee / TeamHUD
 		if (this.inputDelay.checkFinished()) {
 			if (!isPaused) {
 				playTime = (int) ((System.currentTimeMillis() - playStartTime) / 1000) + playTimePre;
@@ -510,7 +490,7 @@ public class GameScreen extends Screen {
 					- this.gameStartTime)) / 1000);
 
 			/**
-			 * Wave counter condition added by the Level Design team
+			 * Wave counter condition
 			 *
 			 * Display the wave number instead of the level number
 			 * **/
@@ -555,14 +535,14 @@ public class GameScreen extends Screen {
 	}
 
 	/**
-	 * Add playtime parameter - Soomin Lee / TeamHUD
+	 * Add playtime parameter
 	 * Returns a GameState object representing the status of the game.
 	 *
 	 * @return Current game state.
 	 */
 	public GameState getGameState() {
 		return new GameState(this.level, this.score, ship1.getHealth(), 0,
-				this.bulletsShot, this.shipsDestroyed, this.accuracy, this.playTime, this.coin, this.gem, this.hitCount, this.coinItemsCollected, this.totalDistance); // Team-Ctrl-S(Currency)
+				this.bulletsShot, this.shipsDestroyed, this.accuracy, this.playTime, this.coin, this.gem, this.hitCount, this.coinItemsCollected, this.totalDistance);
 	}
 
     /**
@@ -579,9 +559,7 @@ public class GameScreen extends Screen {
 			}
 		}
 		return remainingEnemies;
-	} // by HUD team SeungYun
-
-	public void addDistance(int playerDistance) { this.totalDistance += playerDistance; }
+	}
 
 	public void addScore(int score) { this.score += score; }
 

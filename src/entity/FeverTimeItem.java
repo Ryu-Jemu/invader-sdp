@@ -22,7 +22,6 @@ public class FeverTimeItem {
     public void activate() {
         this.isActive = true;
         this.startTime = System.currentTimeMillis();
-        //Sound Operator
         SoundManager.playES("fever_time");
         logger.info("Fever Time activated!");
 

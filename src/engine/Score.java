@@ -5,9 +5,9 @@ import java.time.LocalDate;
 
 /**
  * Implements a high score record.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public class Score implements Comparable<Score> {
 
@@ -42,8 +42,8 @@ public class Score implements Comparable<Score> {
 	 *            Player name, three letters.
 	 * @param score
 	 *            Player score.
-	 * Added non-parameter elements for Date // Clove
-	 * Added load statistics for save recent score // Clove
+	 * Added non-parameter elements for Date
+	 * Added load statistics for save recent score
 	 */
 	public Score(final String name, final int score) {
 		this.name = name;
@@ -77,7 +77,6 @@ public class Score implements Comparable<Score> {
 	 * 			player score
 	 * @param isTest
 	 * 			boolean data for test
-
 	 */
 	public Score(String name, int score, boolean isTest) {
 		this.name = name;
@@ -183,13 +182,12 @@ public class Score implements Comparable<Score> {
 
 	/**
 	 * Orders the scores descending by score.
-	 * 
+	 *
 	 * @param score
 	 *            Score to compare the current one with.
 	 * @return Comparison between the two scores. Positive if the current one is
 	 *         smaller, positive if its bigger, zero if its the same.
 	 */
-
 	@Override
 	public final int compareTo(final Score score) {
 		/*int comparison = this.score < score.getScore() ? 1 : this.score > score

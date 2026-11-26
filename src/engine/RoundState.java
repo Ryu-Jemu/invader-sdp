@@ -44,7 +44,7 @@ public class RoundState {
 
         //Calculate RoundCoin
 
-        // CtrlS: load stat bonus via UpgradeManager
+        // load stat bonus via UpgradeManager
         try {
             this.statBonus = Globals.getUpgradeManager().getCoinAcquisitionMultiplier();
         } catch (IOException e) {

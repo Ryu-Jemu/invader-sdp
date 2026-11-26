@@ -13,22 +13,18 @@ public class SoundManager {
     static ArrayList<String[]> BGMFiles;
     private static Logger logger;
 /**
-* Code Description
-* Base: BGM files are stored in res/sound/BGM
-*       ES files are stored in res/sound/ES, and should be specified in res/ES file in the format: [Type];[Alias];[File Name];[Volume]
-        *         -> Type: bgm, es
-*         -> Volume: A value between -80.0 and 6.0
-        * Usage
-* Manager Call: Use getInstance() to call the manager
-* BGM Call: Use playBGM(String fileName) to play BGM. It will loop indefinitely, and you can stop it by calling stopBGM()
-* ES Call: Use playES(String effectName) to play sound effects. The same ES can be called simultaneously.
-* Change BGM Volume: Use modifyBGMVolume(String name, float volume) to modify the volume
-* Change ES Volume: Use modifyESVolume(String name, float volume) to modify the volume
-*
-* All the above functionalities have been implemented and tested successfully.
-*/
-
-
+     * Loads and plays background music (BGM) and effect sounds (ES).
+     *
+     * <p>Sound files live in {@code res/audio/bgm} and {@code res/audio/sfx}. Each one is
+     * listed in {@code res/sound}, one per line, as {@code [type];[alias];[file name];[volume]}:
+     * type is {@code bgm} or {@code es}, and volume is a gain in dB between -80.0 and 6.0.
+     *
+     * <ul>
+     * <li>{@link #getInstance()} returns the manager.</li>
+     * <li>{@link #playBGM(String)} loops a BGM until {@link #stopAllBGM()} is called.</li>
+     * <li>{@link #playES(String)} plays an effect; the same effect may overlap itself.</li>
+     * </ul>
+     */
     private SoundManager() {
         try {
             logger = Core.getLogger();
@@ -200,36 +196,6 @@ public class SoundManager {
         }
     }
 
-    public int modifyBGMVolume(String name, float volume){
-        if(volume > 2 || volume < -60){
-            logger.info("Error : volume is out of index!!!!!");
-            logger.info("input volume : "+ volume);
-            return 0;
-        }
-        if(BGMs.containsKey(name)){
-            Clip clip = BGMs.get(name);
-            FloatControl volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-            volumeControl.setValue(volume);
-            return 1;
-        }
-        return 0;
-    }
-
-    public int modifyESVolume(String name, float volume){
-        if(volume > 2 || volume < -60){
-            logger.info("Error : volume is out of index!!!!!");
-            logger.info("input volume : "+ volume);
-            return 0;
-        }
-        if(EffectSounds.containsKey(name)){
-            EffectSounds.get(name)[1] = String.valueOf(volume);
-            return 1;
-        }else{
-            return 0;
-        }
-    }
-
-    // ksm
     public static void playShipDieSounds() {
         SoundManager.playES("ally_airship_destroy_explosion");
         new Thread(() -> {

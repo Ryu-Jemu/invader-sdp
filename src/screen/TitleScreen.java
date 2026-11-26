@@ -5,7 +5,6 @@ import java.io.IOException;
 
 import engine.Cooldown;
 import engine.Core;
-// Sound Operator
 import engine.Globals;
 import engine.SoundManager;
 import entity.ShipUpgradeStatus;
@@ -25,14 +24,12 @@ public class TitleScreen extends Screen {
 	/** Time between changes in user selection. */
 	private Cooldown selectionCooldown;
 
-	// CtrlS
 	private int coin;
 	private int gem;
 
 	// select One player or Two player
-	private int pnumSelectionCode; //produced by Starter
+	private int pnumSelectionCode;
 	private int merchantState;
-	//inventory
 	@Getter
     private int scoreScreenOption;
 	private ShipUpgradeStatus shipUpgradeStatus;
@@ -60,7 +57,7 @@ public class TitleScreen extends Screen {
 		this.selectionCooldown.reset();
 
 
-		// CtrlS: Set user's coin, gem
+		// Set user's coin, gem
         try {
             this.coin = Globals.getCurrencyManager().getCoin();
 			this.gem = Globals.getCurrencyManager().getGem();
@@ -68,7 +65,6 @@ public class TitleScreen extends Screen {
             throw new RuntimeException(e);
         }
 
-        // Sound Operator
 		SoundManager.playBGM("mainMenu_bgm");
 
 		// inventory load upgrade price
@@ -84,7 +80,6 @@ public class TitleScreen extends Screen {
 	public final int run() {
 		super.run();
 
-		// produced by Starter
 		if (this.pnumSelectionCode == 1 && this.returnCode == 2){
 			return 4; //return 4 instead of 2
 		}
@@ -104,31 +99,26 @@ public class TitleScreen extends Screen {
 					|| inputManager.isKeyDown(KeyEvent.VK_W)) {
 				previousMenuItem();
 				this.selectionCooldown.reset();
-				// Sound Operator
 				SoundManager.playES("menuSelect_es");
 			}
 			if (inputManager.isKeyDown(KeyEvent.VK_DOWN)
 					|| inputManager.isKeyDown(KeyEvent.VK_S)) {
 				nextMenuItem();
 				this.selectionCooldown.reset();
-				// Sound Operator
 				SoundManager.playES("menuSelect_es");
 			}
 
-			// produced by Starter
 			if (returnCode == 2) {
 				if (inputManager.isKeyDown(KeyEvent.VK_LEFT)
 						|| inputManager.isKeyDown(KeyEvent.VK_A)) {
 					moveMenuLeft();
 					this.selectionCooldown.reset();
-					// Sound Operator
 					SoundManager.playES("menuSelect_es");
 				}
 				if (inputManager.isKeyDown(KeyEvent.VK_RIGHT)
 						|| inputManager.isKeyDown(KeyEvent.VK_D)) {
 					moveMenuRight();
 					this.selectionCooldown.reset();
-					// Sound Operator
 					SoundManager.playES("menuSelect_es");
 				}
 			}
@@ -152,14 +142,12 @@ public class TitleScreen extends Screen {
 						|| inputManager.isKeyDown(KeyEvent.VK_A)) {
 					nextMerchantState();
 					this.selectionCooldown.reset();
-					// Sound Operator
 					SoundManager.playES("menuSelect_es");
 				}
 				if (inputManager.isKeyDown(KeyEvent.VK_RIGHT)
 						|| inputManager.isKeyDown(KeyEvent.VK_D)) {
 					previousMerchantState();
 					this.selectionCooldown.reset();
-					// Sound Operator
 					SoundManager.playES("menuSelect_es");
 				}
 
@@ -174,31 +162,14 @@ public class TitleScreen extends Screen {
 		}
 		return true;
 	}
-	// Use later if needed. -Starter
+	// Use later if needed.
 	// public int getPnumSelectionCode() {return this.pnumSelectionCode;}
-
-	/**
-	 * runs when player do buying things
-	 * when store system is ready -- unwrap annotated code and rename this method
-	 */
-//	private void testCoinDiscounter(){
-//		if(this.currentCoin > 0){
-//			this.currentCoin -= 50;
-//		}
-
-//		try{
-//			Core.getFileManager().saveCurrentCoin();
-//		} catch (IOException e) {
-//			logger.warning("Couldn't save current coin!");
-//		}
-//	}
 
 	/**
 	 * Shifts the focus to the next menu item.
 	 */
-	
 	private void testStatUpgrade() {
-		// CtrlS: testStatUpgrade should only be called after coins are spent
+		// testStatUpgrade should only be called after coins are spent
 		if (this.merchantState == 1) { // bulletCount
 			try {
 				if (Globals.getUpgradeManager().LevelCalculation(Globals.getUpgradeManager().getBulletCount()) > 3){
@@ -317,12 +288,12 @@ public class TitleScreen extends Screen {
 		}
 	}
 	private void nextMenuItem() {
-		if (this.returnCode == 5) // Team Clover changed values because recordMenu added
-			this.returnCode = 0; // from '2 player mode' to 'Exit' (Starter)
+		if (this.returnCode == 5) // changed values because recordMenu added
+			this.returnCode = 0; // from '2 player mode' to 'Exit'
 		else if (this.returnCode == 0)
-			this.returnCode = 2; // from 'Exit' to 'Play' (Starter)
+			this.returnCode = 2; // from 'Exit' to 'Play'
 		else
-			this.returnCode++; // go next (Starter)
+			this.returnCode++; // go next
 	}
 
 	/**
@@ -331,14 +302,14 @@ public class TitleScreen extends Screen {
 	private void previousMenuItem() {
 		this.merchantState =0;
 		if (this.returnCode == 0)
-			this.returnCode = 5; // from 'Exit' to '2 player mode' (Starter) // Team Clover changed values because recordMenu added
+			this.returnCode = 5; // from 'Exit' to '2 player mode'
 		else if (this.returnCode == 2)
-			this.returnCode = 0; // from 'Play' to 'Exit' (Starter)
+			this.returnCode = 0; // from 'Play' to 'Exit'
 		else
-			this.returnCode--; // go previous (Starter)
+			this.returnCode--; // go previous
 	}
 
-	// left and right move -- produced by Starter
+	// left and right move
 	private void moveMenuLeft() {
 		if (this.returnCode == 2 ) {
 			if (this.pnumSelectionCode == 0)
@@ -400,7 +371,6 @@ public class TitleScreen extends Screen {
 	protected void draw() {
 		drawManager.drawTitle(this);
 		drawManager.drawMenu(this, this.returnCode, this.pnumSelectionCode, this.merchantState, this.scoreScreenOption);
-		// CtrlS
 		drawManager.drawCurrentCoin(this, coin);
 		drawManager.drawCurrentGem(this, gem);
 

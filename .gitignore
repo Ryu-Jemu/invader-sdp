@@ -28,3 +28,6 @@ Thumbs.db
 # Local environment
 .env
 *.log
+
+# Game log written by engine.Core
+/log

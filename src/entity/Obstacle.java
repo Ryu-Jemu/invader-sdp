@@ -23,7 +23,7 @@ public class Obstacle extends Entity {
     
     /**
     * Constructor, establishes the obstacle's properties.
-    * 
+    *
     * @param positionX Initial position of the obstacle in the X axis.
     * @param positionY Initial position of the obstacle in the Y axis.
     */
@@ -37,7 +37,7 @@ public class Obstacle extends Entity {
     
     /**
     * Moves the obstacle a certain distance.
-    * 
+    *
     * @param distanceX Distance to move in the X axis.
     * @param distanceY Distance to move in the Y axis.
     */
@@ -51,9 +51,7 @@ public class Obstacle extends Entity {
     */
     @Override
     public final void update() {
-        /*
-        Update speed and Check remove condition
-         */
+        // Update speed and check the remove condition
         if (!this.isDestroyed) {
             // Set speed based on the level
             // And obstacle only create in GameScreen. it can't be null
@@ -77,7 +75,7 @@ public class Obstacle extends Entity {
         GameScreen screen = (GameScreen) Globals.getCurrentScreen();
         while((ship = (Ship)screen.findEntityByClassname(ship, "Ship")) != null){
             if(!isDestroyed() && !ship.isPlayDestroyAnimation() && checkCollision(ship)){
-                //Obstacles ignored when barrier activated_team inventory
+                //Obstacles ignored when barrier activated
                 int health = ship.getHealth();
                 if (!ship.isBarrierActive()) {
                     health -= 1;
@@ -115,19 +113,10 @@ public class Obstacle extends Entity {
     
     /**
     * Checks if the obstacle has been destroyed.
-    * 
+    *
     * @return True if the obstacle has been destroyed.
     */
     public final boolean isDestroyed() {
         return this.isDestroyed;
-    }
-    
-    /**
-    * Checks if the obstacle should be removed after explosion animation.
-    * 
-    * @return True if the obstacle can be removed.
-    */
-    public final boolean shouldBeRemoved() {
-        return this.isDestroyed && this.spriteType == null;  // Remove when spriteType is null after explosion
     }
 }

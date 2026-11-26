@@ -18,9 +18,9 @@ import static screen.GameScreen.goToTitle;
 
 /**
  * Implements core game logic.
- * 
+ *
  * @author <a href="https://github.com/RobertoIA">Roberto Izquierdo Amo</a>
- * 
+ *
  */
 public final class Core {
 	/** Frame to draw the screen on. */
@@ -35,10 +35,10 @@ public final class Core {
 	private static Handler fileHandler;
 	/** Logger handler for printing to console. */
 	private static ConsoleHandler consoleHandler;
-    private AchievementManager achievementManager; // Team CLOVER
+    private AchievementManager achievementManager;
 	/**
 	 * Test implementation.
-	 * 
+	 *
 	 * @param args
 	 *            Program args, ignored.
 	 */
@@ -59,10 +59,10 @@ public final class Core {
 			Globals.getAchievementManager();
 			LOGGER.info("AchievementManager initialized!");
 
-			// CtrlS: Make instance of Upgrade Manager
+			// Make instance of Upgrade Manager
 			Globals.getUpgradeManager();
 
-			//Clove. Reset Player Statistics After the Game Starts
+			//Reset Player Statistics After the Game Starts
 			Globals.getStatistics().resetStatistics();
 			LOGGER.info("Reset Player Statistics");
 
@@ -78,7 +78,6 @@ public final class Core {
 		int width = frame.getWidth();
 		int height = frame.getHeight();
 
-		/** ### TEAM INTERNATIONAL ###*/
 		/** Initialize singleton instance of a background*/
 		Background.getInstance().initialize(frame);
 
@@ -97,7 +96,7 @@ public final class Core {
 		int returnCode = 1;
 		int scoreOption = -1;
 		do {
-			// Add playtime parameter - Soomin Lee / TeamHUD
+			// Add playtime parameter
 			// Add hitCount parameter - Ctrl S
 			// Add coinItemsCollected parameter - Ctrl S
 			gameState = new GameState(1, 0
@@ -132,13 +131,13 @@ public final class Core {
 					LOGGER.info("Closing game screen.");
 
 					if(!goToTitle){
-					Statistics statistics = new Statistics(); //Clove
+					Statistics statistics = new Statistics();
 
 					gameState = ((GameScreen) currentScreen).getGameState();
 
 					roundState = new RoundState(prevState, gameState);
 
-						// Add playtime parameter - Soomin Lee / TeamHUD
+						// Add playtime parameter
 						gameState = new GameState(gameState.getLevel() + 1,
 								gameState.getScore(),
 								gameState.getLivesRemaining(),
@@ -156,7 +155,7 @@ public final class Core {
 						LOGGER.info("Round Hit Rate: " + roundState.getRoundHitRate());
 						LOGGER.info("Round Time: " + roundState.getRoundTime());
 
-						try { //Clove
+						try {
 							statistics.addTotalPlayTime(roundState.getRoundTime());
 							LOGGER.info("RoundTime Saving");
 						} catch (IOException e){
@@ -165,7 +164,6 @@ public final class Core {
 
 						// Show receiptScreen
 						// If it is not the last round and the game is not over
-						// Ctrl-S
 						if (gameState.getLevel() <= 7 && gameState.getLivesRemaining() > 0) {
 							LOGGER.info("loading receiptScreen");
 							currentScreen = new ReceiptScreen(width, height, Globals.FPS, roundState, gameState);
@@ -181,7 +179,6 @@ public final class Core {
 						&& !goToTitle);
 
 				LOGGER.info("Stop InGameBGM");
-				// Sound Operator
 				Globals.getSoundManager().stopAllBGM();
 				if(!goToTitle){
 					LOGGER.info("Starting " + Globals.WIDTH + "x" + Globals.HEIGHT
@@ -216,7 +213,6 @@ public final class Core {
 				break;
 			case 4:
 				LOGGER.info("Starting inGameBGM");
-				// Sound Operator
 				SoundManager.playES("start_button_ES");
 				SoundManager.playBGM("inGame_bgm");
 
@@ -230,7 +226,7 @@ public final class Core {
 					GameState prevState = gameState;
 
 					currentScreen = new TwoPlayerGameScreen(gameState, currentGameSettings, bonusLife, width, height, fps);
-					Statistics statistics = new Statistics(); //Clove
+					Statistics statistics = new Statistics();
 
 
 					LOGGER.info("Starting " + Globals.WIDTH + "x" + Globals.HEIGHT
@@ -243,7 +239,7 @@ public final class Core {
 
 						roundState = new RoundState(prevState, gameState);
 
-						// Add playtime parameter - Soomin Lee / TeamHUD
+						// Add playtime parameter
 						gameState = new GameState(gameState.getLevel() + 1,
 								gameState.getScore(),
 								gameState.getLivesRemaining(),
@@ -261,7 +257,7 @@ public final class Core {
 						LOGGER.info("Round Hit Rate: " + roundState.getRoundHitRate());
 						LOGGER.info("Round Time: " + roundState.getRoundTime());
 
-						try { //Clove
+						try {
 							statistics.addTotalPlayTime(roundState.getRoundTime());
 							LOGGER.info("RoundTime Saving");
 						} catch (IOException e) {
@@ -270,7 +266,6 @@ public final class Core {
 
 						// Show receiptScreen
 						// If it is not the last round and the game is not over
-						// Ctrl-S
 						if (gameState.getLevel() <= 7 && gameState.getLivesRemaining() > 0) {
 							LOGGER.info("loading receiptScreen");
 							currentScreen = new ReceiptScreen(width, height, Globals.FPS, roundState, gameState);
@@ -286,7 +281,6 @@ public final class Core {
 				 		&& !goToTitle);
 
 				LOGGER.info("Stop InGameBGM");
-				// Sound Operator
 				Globals.getSoundManager().stopAllBGM();
 
 				if(!goToTitle){
@@ -305,14 +299,6 @@ public final class Core {
 					returnCode = 1;
 				}
 				break;
-//			case 5: // 7 -> 5 replaced by Starter
-//				// Recent Records.
-//				currentScreen = new RecordScreen(width, height, Globals.FPS);
-//				LOGGER.info("Starting " + Globals.WIDTH + "x" + Globals.HEIGHT
-//						+ " recent record screen at " + Globals.FPS + " fps.");
-//				returnCode = frame.setScreen(currentScreen);
-//				LOGGER.info("Closing recent record screen.");
-//				break;
 			case 5:
 				currentScreen = new CollectionsScreen(width, height, Globals.FPS);
 				LOGGER.info("Starting " + Globals.WIDTH + "x" + Globals.HEIGHT
@@ -340,7 +326,7 @@ public final class Core {
 
 	/**
 	 * Controls access to the logger.
-	 * 
+	 *
 	 * @return Application logger.
 	 */
 	public static Logger getLogger() {
@@ -349,7 +335,7 @@ public final class Core {
 
 	/**
 	 * Controls creation of new cooldowns.
-	 * 
+	 *
 	 * @param milliseconds
 	 *            Duration of the cooldown.
 	 * @return A new cooldown.
@@ -360,7 +346,7 @@ public final class Core {
 
 	/**
 	 * Controls creation of new cooldowns with variance.
-	 * 
+	 *
 	 * @param milliseconds
 	 *            Duration of the cooldown.
 	 * @param variance

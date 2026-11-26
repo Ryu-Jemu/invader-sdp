@@ -8,9 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class AchievementManager {
-    /*
-        Variables
-     */
+    // Variables
     private static AchievementManager instance;
     public HashMap<AchievementType, ArrayList<Achievement>> achievementMap;
     private ArrayList<AchievementChangedCallback> achievementChangedCallbacks;
@@ -38,17 +36,13 @@ public class AchievementManager {
         }
     }
 
-    /*
-        Callbacks
-     */
+    // Callbacks
     @FunctionalInterface
     public interface AchievementChangedCallback {
         void onAchievementChanged(Achievement achievement, Boolean completed);
     }
 
-    /*
-        Functions
-     */
+    // Functions
     public void addAchievement(AchievementType type, Achievement achievement) {
         achievement.setIndex(achievementMap.get(type).size());
         achievementMap.get(type).add(achievement);
@@ -65,12 +59,10 @@ public class AchievementManager {
         return true;
     }
 
-    /*
-    Convenience function
-    (Function added to make the code easier to use)
-    */
-
-    public boolean completeAchievement(Achievement achievement) { // Added Code
+    /**
+     * Completes an achievement and pays out its gem reward, if any.
+     */
+    public boolean completeAchievement(Achievement achievement) {
         if (!achievement.isCompleted()) {
             if(achievement.getGem() > 0) {
                 try {

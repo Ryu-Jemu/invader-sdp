@@ -23,7 +23,7 @@ public class TwoPlayerGameScreen extends GameScreen {
     public TwoPlayerGameScreen(GameState gameState, GameSettings gameSettings, boolean bonusLife, int width, int height, int fps) {
         super(gameState, gameSettings, bonusLife, width, height, fps);
         // ship2 초기화
-        this.ship2 = new Ship(this.width / 4, this.height - 30, Color.BLUE); // add by team HUD
+        this.ship2 = new Ship(this.width / 4, this.height - 30, Color.BLUE);
         this.ship2.setKEY_LEFT(KeyEvent.VK_A);
         this.ship2.setKEY_RIGHT(KeyEvent.VK_D);
         this.ship2.setKEY_UP(KeyEvent.VK_W);
@@ -45,7 +45,7 @@ public class TwoPlayerGameScreen extends GameScreen {
     @Override
     public GameState getGameState() {
         return new GameState(this.getLevel(), this.score, getShip1().getHealth(), ship2.getHealth(),
-                this.bulletsShot, this.shipsDestroyed, this.accuracy, this.playTime, this.coin, this.gem, this.hitCount, this.coinItemsCollected, this.totalDistance); // Team-Ctrl-S(Currency)
+                this.bulletsShot, this.shipsDestroyed, this.accuracy, this.playTime, this.coin, this.gem, this.hitCount, this.coinItemsCollected, this.totalDistance);
     }
 
     @Override
@@ -55,12 +55,11 @@ public class TwoPlayerGameScreen extends GameScreen {
 
         super.update();
         if (this.isLevelFinished() && this.screenFinishedCooldown.checkFinished()) {
-            //this.logger.info("Final Playtime: " + playTime + " seconds");    //clove
             if(this.getLevel() == Globals.NUM_LEVELS){
                 AchievementManager.getInstance().checkAchievement(AchievementType.LIVES, ship2.getHealth());
             }
             AchievementManager.getInstance().checkAchievement(AchievementType.SCORE, score);
-            try { //Team Clove
+            try {
                 this.statistics.comHighestLevel(this.getLevel());
                 this.statistics.addBulletShot(bulletsShot);
                 this.statistics.addShipsDestroyed(shipsDestroyed);
@@ -85,8 +84,8 @@ public class TwoPlayerGameScreen extends GameScreen {
     @Override
     protected void checkGameEnd() {
         /**
-         * Wave counter condition added by the Level Design team*
-         * Changed the conditions for the game to end  by team Enemy
+         * Wave counter condition
+         * Changed the conditions for the game to end
          *
          * Checks if the intended number of waves for this level was destroyed
          * **/

@@ -56,7 +56,6 @@ public class Statistics {
     private static volatile int currentStreakCount = 0;
     private static final long STREAK_TIMEOUT = 2000;
     private static boolean streakTimeoutCheckerStarted = false;
-    private static boolean addingShipsDestroyedStarted = false;
     private static volatile boolean shipDestroyed = false;
 
     /** Using for save statistics */
@@ -85,7 +84,6 @@ public class Statistics {
      * @param accuracy
      *              Current bullet hit accuracy
      */
-
     public Statistics(int highestLevel, int totalBulletsShot, int totalShipsDestroyed, int shipsDestructionStreak,
                       int playedGameNumber, int clearAchievementNumber, long TotalPlaytime, float accuracy, int distance) {
         this.highestLevel = highestLevel;
@@ -111,7 +109,6 @@ public class Statistics {
     /**
      * Public Constructor
      */
-
     public Statistics() {
         if (!schedulerStarted) {
             scheduler = Executors.newSingleThreadScheduledExecutor();
@@ -140,7 +137,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
     public void comHighestLevel(int Level) throws IOException {
         this.stat = loadUserData(stat);
         int CurrentHighestLevel = stat.getHighestLevel();
@@ -177,7 +173,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
     public void addBulletShot(int PlusBulletShot) throws IOException{
         this.stat = loadUserData(stat);
         int CurrentBulletShot = stat.getTotalBulletsShot();
@@ -196,9 +191,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
-
-
     public void addShipsDestroyed(int PlusShipsDestroyed) throws IOException{
         this.stat = loadUserData(stat);
         int CurrentShipsDestroyed = stat.getTotalShipsDestroyed();
@@ -221,7 +213,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
     public void addPlayedGameNumber(int PlusPlayedGameNumber) throws IOException {
         this.stat = loadUserData(stat);
         int CurrentPlayedGameNumber = stat.getPlayedGameNumber();
@@ -299,7 +290,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
     public void comClearAchievementNumber(int ClearedAchievement) throws IOException {
         this.stat = loadUserData(stat);
         int CurrentClearAchievementNumber = stat.getClearAchievementNumber();
@@ -333,7 +323,6 @@ public class Statistics {
      * @throws IOException
      *              In case of saving problems.
      */
-
     public void addTotalPlayTime(long Playtime) throws IOException {
         this.stat = loadUserData(stat);
         long CurrentPlaytime = stat.getTotalPlaytime();
@@ -358,8 +347,6 @@ public class Statistics {
             if (loadedStats != null) {
                 updateStatistics(loadedStats);
             }
-            //this.maxShipsDestructionStreak = stat.getShipsDestructionStreak();
-            //Globals.getLogger().info("Loaded Data - Max Streak: " + stat.getMaxShipsDestructionStreak());
             return stat;
         }
     }
@@ -429,30 +416,6 @@ public class Statistics {
                     }
                 }, 0, 100, TimeUnit.MILLISECONDS);
                 streakTimeoutCheckerStarted = true;
-            }
-        }
-    }
-
-    public void stopScheduler() {
-        if (!scheduler.isShutdown()) {
-            scheduler.shutdownNow();
-            streakTimeoutCheckerStarted = false;
-            addingShipsDestroyedStarted = false;
-            System.out.println("Scheduler stopped.");
-        }
-    }
-
-    public void startAddingShipsDestroyed() {
-        synchronized (streakLock) {
-            if (!addingShipsDestroyedStarted) {
-                scheduler.scheduleAtFixedRate(() -> {
-                    try {
-                        addShipsDestroyed(1);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }, 0, 1, TimeUnit.SECONDS);
-                addingShipsDestroyedStarted = true;
             }
         }
     }
