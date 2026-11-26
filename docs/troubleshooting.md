@@ -15,7 +15,7 @@
   - 위치를 쓰는 곳이 두 필드를 함께 갱신하게 하고, 임시 보정 `-689`를 지웠습니다.
 - **검증**: `ShipTest`의 거리 계산 테스트(3-4-5, 5-12-13 직각삼각형)와 더블탭 조건 테스트. 순간이동 프레임을 건너뛰는 경로는 테스트가 없어 수동으로 확인했습니다.
 - **교훈**: 위치의 출처는 하나로 두고, 순간이동은 이동이 아니라 별도의 사건으로 다룹니다. 원인을 모른 채 넣은 보정값은 다른 버그를 가립니다.
-- **관련 커밋**: {{commit:a3db5ee}} 거리 계산 추가, {{commit:0fb8cac}} 더블탭 플래그 추가, {{commit:ad89737}} 순간이동 프레임 건너뛰기, {{commit:a538d15}} 보정값 제거, {{commit:d84d44d}} 거리 계산 테스트
+- **관련 커밋**: [`891f7db`](https://github.com/Ryu-Jemu/invader-sdp/commit/891f7db565ff4c7d1b79ea0445c55924f19770a4) 거리 계산 추가, [`500181d`](https://github.com/Ryu-Jemu/invader-sdp/commit/500181d4d1f3f9416ea5806f75b8645d725976ba) 더블탭 플래그 추가, [`0a1fc36`](https://github.com/Ryu-Jemu/invader-sdp/commit/0a1fc364791b739b78392fd6fd79bca41f96e4d2) 순간이동 프레임 건너뛰기, [`d4f8770`](https://github.com/Ryu-Jemu/invader-sdp/commit/d4f8770e8f9897cffe8682cf318e9e78fa04c3a9) 보정값 제거, [`a5ab0b0`](https://github.com/Ryu-Jemu/invader-sdp/commit/a5ab0b005b4a917ad73156b5c03521a3bf1e0b66) 거리 계산 테스트
 
 ## 2. 다른 방향키를 누른 채로도 더블탭이 동작함
 
@@ -28,7 +28,7 @@
   - 이어서 팀원이 판정을 `InputManager`에서 각 `Ship`의 `update()`로 옮겼습니다. 이제 각 플레이어가 자기 이동 키로만 판정하고, 메서드 이름도 바로잡혔습니다.
 - **검증**: 키 입력 순서를 재현하는 테스트는 없고, 직접 조작해 확인했습니다.
 - **교훈**: 입력 제스처는 전역 입력 상태가 아니라 그 키를 쓰는 객체가 판정해야 합니다. 2인 모드처럼 키 배치가 다른 경우에도 그대로 동작합니다.
-- **관련 커밋**: {{commit:341879a}} 다른 키 확인 추가, {{commit:88e3f2e}} 판정을 Ship으로 이동
+- **관련 커밋**: [`31b3b21`](https://github.com/Ryu-Jemu/invader-sdp/commit/31b3b213322ddfd32efa6dc7b664ef1a57732e4a) 다른 키 확인 추가, [`23f045f`](https://github.com/Ryu-Jemu/invader-sdp/commit/23f045f48daf5f73fd0001816c6ce8de6435b2b0) 판정을 Ship으로 이동
 
 ## 3. 업적을 통계 기반으로 바꾼 뒤 테스트 실패
 
@@ -40,7 +40,7 @@
 - **해결**: 테스트가 먼저 `Statistics.getInstance().updateStatistics(...)`로 격추 수를 15(달성)와 10(미달성)으로 넣은 뒤 판정하게 했습니다.
 - **검증**: `./gradlew clean test`에서 통과합니다.
 - **교훈**: 함수가 입력을 어디서 읽는지 바꾸면 테스트도 같은 변경에서 함께 고칩니다. 싱글턴처럼 숨은 입력이 있으면 테스트가 실행 환경에 따라 달라집니다.
-- **관련 커밋**: {{commit:1ef924c}} 판정을 통계 기반으로 변경, {{commit:7e63d55}} 테스트 수정
+- **관련 커밋**: [`5ee324f`](https://github.com/Ryu-Jemu/invader-sdp/commit/5ee324fc886f762301c015c37a1509ab1ce8cb26) 판정을 통계 기반으로 변경, [`d07ce89`](https://github.com/Ryu-Jemu/invader-sdp/commit/d07ce89aea9e9cbaf773ceabf7d4d68e9c51c26c) 테스트 수정
 
 ## 4. 업적이 완료될 때마다 22개씩 복제됨
 
@@ -51,7 +51,7 @@
 - **해결**: `AchievementList`의 업적을 `static final` 필드로 바꾸고, 호출하는 쪽은 정적 getter를 쓰게 했습니다.
 - **검증**: 커밋 설명에 중복 현상이 기록돼 있습니다. 자동 테스트는 없습니다.
 - **교훈**: 생성자에 전역 부작용이 있으면 임시 객체 생성이 곧 상태 변경이 됩니다. 등록은 생성자 밖에서 명시적으로 합니다.
-- **관련 커밋**: {{commit:fc17a89}} 정적 필드로 변경
+- **관련 커밋**: [`6087231`](https://github.com/Ryu-Jemu/invader-sdp/commit/608723143efd7caea4e7141455a8004edbb97394) 정적 필드로 변경
 
 ## 5. 웨이브가 남아 있으면 플레이어가 죽어도 게임이 끝나지 않음
 
@@ -65,7 +65,7 @@
   - 2인 모드에서는 두 플레이어가 모두 죽었을 때를 확인하도록 따로 고쳤습니다.
 - **검증**: 첫 웨이브에서 일부러 죽어 확인했습니다. 자동 테스트는 없습니다.
 - **교훈**: 승리 조건과 패배 조건은 따로 씁니다. 복사해 둔 코드는 두 번 고쳐야 합니다. 이 버그는 약 두 달 동안 남아 있었습니다.
-- **관련 커밋**: {{commit:33ea9d4}} 웨이브 기능 추가(원인), {{commit:7f49f25}} 1인 모드 수정, {{commit:6570006}} 2인 모드 수정
+- **관련 커밋**: [`1614c9c`](https://github.com/Ryu-Jemu/invader-sdp/commit/1614c9c0cd3adfdcff4274e244fa2d3417815add) 웨이브 기능 추가(원인), [`86386e2`](https://github.com/Ryu-Jemu/invader-sdp/commit/86386e2caef36692f091e63217837650f43ebf3c) 1인 모드 수정, [`4c7d0d5`](https://github.com/Ryu-Jemu/invader-sdp/commit/4c7d0d5d39e5b396d741d250f1f9d3b8b44660ff) 2인 모드 수정
 
 ## 6. 소리 파이프라인: 패키징, 용량, 형식, CI
 
@@ -82,7 +82,7 @@
 - **공개본의 변화**: mp3 원본은 재배포 조건을 확인할 수 없어 지웠습니다. 대신 44.1kHz 16-bit WAV를 코드로 생성해 디코더 의존성 없이 재생합니다([ADR 0002](decisions/0002-generated-assets.md)). 생성한 BGM은 짧은 루프라서 WAV로도 1MB를 넘지 않습니다.
 - **검증**: 공개본에서는 `AssetSmokeTest`가 모든 소리를 추가 디코더 없이 여는지 확인합니다.
 - **교훈**: 에셋 변경은 IDE뿐 아니라 패키징된 JAR과 화면·오디오 장치가 없는 CI에서도 확인합니다.
-- **관련 커밋**: {{commit:495bff1}} 클래스패스 리소스로 변경, {{commit:ce785e8}} mp3 디코더 추가, {{commit:d8f813d}} WAV를 mp3로 변환, {{commit:5fd0ad7}} CI 예외 처리
+- **관련 커밋**: [`acf819b`](https://github.com/Ryu-Jemu/invader-sdp/commit/acf819b61eed1c76f424691540fec4e3c88a549c) 클래스패스 리소스로 변경, [`4d90463`](https://github.com/Ryu-Jemu/invader-sdp/commit/4d90463296c146d341a7d8314619149915585fb3) mp3 디코더 추가, (정리 과정에서 사라진 커밋: 에셋 파일만 바꾼 커밋) WAV를 mp3로 변환, [`993e5dc`](https://github.com/Ryu-Jemu/invader-sdp/commit/993e5dc7ec57d6eb40397c243ac57a6b4a6a9d08) CI 예외 처리
 
 ## 7. (공개 준비 중 발견) 테스트가 게임 저장 파일을 함께 읽음
 
@@ -111,4 +111,4 @@
   - `SoundManagerConcurrencyTest`가 8개 스레드로 동시에 처음 호출해도 인스턴스가 하나이고 BGM 3개와 효과음 16개가 모두 등록되는지 5번 확인합니다.
   - 이 테스트는 수정 전 코드에서 3번 실행해 3번 모두 실패했고, 수정 후에는 5번 실행해 모두 통과했습니다.
 - **교훈**: 지연 초기화 싱글턴은 다른 스레드(스케줄러, 사운드 재생 스레드)가 처음 부를 수 있으면 동기화해야 합니다. 생성자에서 정적 상태를 초기화하면 이런 경합이 데이터 손실로 이어집니다. 같은 지연 초기화 구조가 다른 매니저에도 있지만, 공개본에서는 실제로 문제가 확인된 `SoundManager`만 고쳤습니다.
-- **관련 커밋**: {{commit:6c3bbbb}} 동기화와 회귀 테스트
+- **관련 커밋**: [`389f724`](https://github.com/Ryu-Jemu/invader-sdp/commit/389f7240ff6519b8def3a6c62c2b5964967ab3c0) 동기화와 회귀 테스트
