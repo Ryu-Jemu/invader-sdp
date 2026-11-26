@@ -1,0 +1,11 @@
+name: 질문
+description: 코드나 문서에 대해 궁금한 점
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 질문
+      description: 어떤 파일·화면·문서에 대한 질문인지 함께 적어 주세요.
+    validations:
+      required: true
