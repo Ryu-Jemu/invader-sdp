@@ -59,7 +59,14 @@ public class SoundManager {
         }
     }
 
-    public static SoundManager getInstance() {
+    /**
+     * Returns the manager, creating it on first use.
+     *
+     * <p>Synchronized because the statistics scheduler thread can ask for it (to play an
+     * achievement sound) while the main thread is still creating it. Without the lock both
+     * threads run the constructor, which resets the shared sound tables.
+     */
+    public static synchronized SoundManager getInstance() {
         if (instance == null) {
             instance = new SoundManager();
         }
