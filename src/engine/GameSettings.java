@@ -16,8 +16,7 @@ public class GameSettings {
 	private int baseSpeed;
 	/** Frequency of enemy shootings, +/- 30%. */
 	private int shootingFrecuency;
-	/** Level Design team modification
-	 * Number of enemy ships waves during the level **/
+	/** Number of enemy ship waves during the level. */
 	private int wavesNumber;
 
 	/**

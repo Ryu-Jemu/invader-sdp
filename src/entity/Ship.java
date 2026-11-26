@@ -374,7 +374,7 @@ public class Ship extends Entity {
 	public final int getBulletSpeed() {
 		int speed = growth.getBulletSpeed();
 		return (speed >= 0) ? speed : -speed;
-	}//by SeungYun TeamHUD
+	}
 
 	public PlayerGrowth getPlayerGrowth() {
 		return growth;

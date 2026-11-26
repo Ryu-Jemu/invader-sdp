@@ -16,13 +16,11 @@ public class Bullet extends Entity {
 	 * positive is down.
 	 */
 	private int speed;
-	// Ctrl S
 	/**
 	 * Check if there is count on the bullet.
 	 * if hit occur then checkCount will be false
 	 */
 	protected boolean checkCount;
-	// Ctrl S
 	/**
 	 * give unique id for certain shot of bullets
 	 */

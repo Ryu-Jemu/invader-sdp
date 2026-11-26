@@ -97,8 +97,8 @@ public final class Core {
 		int scoreOption = -1;
 		do {
 			// Add playtime parameter
-			// Add hitCount parameter - Ctrl S
-			// Add coinItemsCollected parameter - Ctrl S
+			// Add hitCount parameter
+			// Add coinItemsCollected parameter
 			gameState = new GameState(1, 0
 					, Globals.MAX_LIVES, Globals.MAX_LIVES, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 			switch (returnCode) {

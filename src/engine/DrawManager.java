@@ -432,7 +432,7 @@ public class DrawManager {
 	 * @param accuracy
 	 *            Total accuracy.
 	 */
-	// Ctrl S - add Coin String
+	// Add coin string
 	public void drawResults(final Screen screen, final int score,
 							final int livesRemaining, final int shipsDestroyed,
 							final float accuracy, final GameState gameState, final int totalDistance) {
