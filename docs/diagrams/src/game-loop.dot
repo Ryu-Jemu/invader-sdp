@@ -1,0 +1,30 @@
+// 한 화면의 실행 순서: Frame.setScreen → Screen.run 루프 → returnCode.
+digraph game_loop {
+  graph [rankdir=TB, bgcolor="@BG@", fontname="Pretendard", fontcolor="@FG@", fontsize=13,
+         nodesep=0.4, ranksep=0.4, pad=0.3];
+  node  [shape=box, style="rounded,filled", fillcolor="@NODE@", color="@BORDER@", fontcolor="@FG@",
+         fontname="Pretendard", fontsize=12, margin="0.15,0.08"];
+  edge  [color="@EDGE@", fontcolor="@MUTED@", fontname="Pretendard", fontsize=10, arrowsize=0.7];
+
+  core  [label="Core.main\nswitch (returnCode)로 다음 화면 생성", color="@ACCENT@", penwidth=1.6];
+  set   [label="Frame.setScreen(screen)"];
+  init  [label="screen.initialize()\n엔티티 · 상태 준비"];
+  run   [label="screen.run()  ·  isRunning = true"];
+
+  subgraph cluster_loop {
+    label="프레임 루프 (1000 / fps ms마다)"; style="rounded"; color="@BORDER@";
+    update [label="update()\n입력 처리 · 엔티티 이동 · 충돌 · 점수"];
+    initd  [label="DrawManager.initDrawing()\n백 버퍼 준비"];
+    drawn  [label="draw()\n레이어 0 → 1 → 2 순서로 그리기"];
+    done   [label="DrawManager.completeDrawing()\n백 버퍼를 창에 복사"];
+    sleep  [label="남은 시간만큼 sleep"];
+  }
+  check [label="isRunning?", shape=diamond, style="filled", width=1.4];
+  ret   [label="returnCode 반환\n(1 타이틀 · 2 게임 · 3 점수표 · 4 2인 · 5 컬렉션 · 0 종료)"];
+
+  core -> set -> init -> run -> update;
+  update -> initd -> drawn -> done -> sleep -> check;
+  check -> update [label="예"];
+  check -> ret    [label="아니오"];
+  ret -> core     [label="다음 화면", style=dashed, constraint=false];
+}

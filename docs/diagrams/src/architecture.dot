@@ -1,0 +1,58 @@
+// 시스템 구조. 색은 @토큰@으로 두고 render.sh가 라이트·다크 팔레트로 채운다.
+digraph architecture {
+  graph [rankdir=TB, bgcolor="@BG@", fontname="Pretendard", fontcolor="@FG@", fontsize=14,
+         nodesep=0.4, ranksep=0.75, pad=0.3, compound=true, newrank=true, ordering=out];
+  node  [shape=box, style="rounded,filled", fillcolor="@NODE@", color="@BORDER@", fontcolor="@FG@",
+         fontname="Pretendard", fontsize=13, margin="0.18,0.1"];
+  edge  [color="@EDGE@", fontcolor="@MUTED@", fontname="Pretendard", fontsize=11, arrowsize=0.7];
+
+  subgraph cluster_run {
+    label="실행 흐름"; style="rounded"; color="@BORDER@";
+    core   [label="engine.Core\n진입점 · 화면 전환", color="@ACCENT@", penwidth=1.6];
+    frame  [label="engine.Frame\nJFrame 630×720"];
+    screen [label="screen.Screen\nupdate · draw 루프 (60fps)"];
+  }
+  { rank=same; core; frame; screen; }
+
+  subgraph cluster_screens {
+    label="화면 (screen 패키지)"; style="rounded"; color="@BORDER@";
+    screens [label="TitleScreen · GameScreen\nTwoPlayerGameScreen · ReceiptScreen\nScoreScreen · HighScoreScreen\nRecordScreen · CollectionsScreen"];
+  }
+  subgraph cluster_entities {
+    label="게임 객체 (entity 패키지)"; style="rounded"; color="@BORDER@";
+    entities [label="Ship · EnemyShipFormation\nEnemyShip · Bullet · BombBullet\nPiercingBullet · Item · Obstacle"];
+  }
+  { rank=same; screens; entities; }
+
+  subgraph cluster_managers {
+    label="매니저 (engine 패키지 · 싱글턴 · Globals.getXxx()로 접근)"; style="rounded"; color="@BORDER@";
+    input [label="InputManager\n키 입력"];
+    draw  [label="DrawManager\n백 버퍼 그리기"];
+    sound [label="SoundManager\nBGM · 효과음"];
+    game  [label="CurrencyManager · ShipUpgradeManager\nStatistics · AchievementManager\nCollectionManager"];
+    file  [label="FileManager\n파일 읽기 · 쓰기", color="@ACCENT@", penwidth=1.6];
+  }
+  { rank=same; input; draw; sound; game; }
+
+  subgraph cluster_res {
+    label="res/ (클래스패스 · 읽기 전용)"; style="rounded,dashed"; color="@BORDER@";
+    res_draw  [label="graphics (스프라이트)\nfonts/ · backgrounds/", shape=note];
+    res_sound [label="sound (소리 목록)\naudio/bgm · audio/sfx", shape=note];
+    res_def   [label="기본값\nscores · recent · *.properties", shape=note];
+  }
+  saves [label="저장 파일 (클래스 위치 옆)\nscores · recent · currency\nupgrade_status.properties\nStatistic.properties\nCollections.properties", shape=cylinder];
+  { rank=same; res_draw; res_sound; res_def; saves; }
+
+  core   -> frame   [label="setScreen()"];
+  frame  -> screen  [label="initialize()\nrun()"];
+  screen -> screens [xlabel="상속", arrowhead=empty, style=dashed];
+  screens -> entities [label="생성\nupdate · draw"];
+  screens -> game   [lhead=cluster_managers, label="Globals.getXxx()"];
+  frame  -> input   [label="키 이벤트\n(KeyListener)", style=dashed, constraint=false];
+  draw   -> frame   [label="drawImage", constraint=false];
+  draw   -> res_draw  [label="로드"];
+  sound  -> res_sound [label="로드"];
+  game   -> file    [label="저장 · 불러오기"];
+  file   -> res_def [label="기본값"];
+  file   -> saves   [label="읽기 · 쓰기"];
+}

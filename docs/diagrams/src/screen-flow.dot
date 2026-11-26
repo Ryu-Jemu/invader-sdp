@@ -1,0 +1,47 @@
+// 화면 전환 상태도: Core.main의 returnCode switch.
+digraph screen_flow {
+  graph [rankdir=TB, bgcolor="@BG@", fontname="Pretendard", fontcolor="@FG@", fontsize=13,
+         nodesep=0.45, ranksep=0.55, pad=0.3];
+  node  [shape=box, style="rounded,filled", fillcolor="@NODE@", color="@BORDER@", fontcolor="@FG@",
+         fontname="Pretendard", fontsize=12, margin="0.15,0.08"];
+  edge  [color="@EDGE@", fontcolor="@MUTED@", fontname="Pretendard", fontsize=10, arrowsize=0.7];
+
+  start [label="시작", shape=circle, width=0.5, fixedsize=true, fillcolor="@ACCENT@", fontcolor="@BG@", color="@ACCENT@"];
+  title [label="TitleScreen (1)\n메뉴 · 상점(Merchant) 업그레이드", color="@ACCENT@", penwidth=1.6];
+
+  subgraph cluster_one {
+    label="1인 플레이 (2)"; style="rounded"; color="@BORDER@";
+    game    [label="GameScreen\n레벨 n"];
+    receipt [label="ReceiptScreen\n라운드 정산"];
+  }
+  subgraph cluster_two {
+    label="2인 플레이 (4)"; style="rounded"; color="@BORDER@";
+    game2    [label="TwoPlayerGameScreen\n레벨 n"];
+    receipt2 [label="ReceiptScreen"];
+  }
+  score   [label="ScoreScreen\n최종 점수 · 이름 입력\nSPACE: 같은 모드로 다시 · ESC: 타이틀"];
+  high    [label="HighScoreScreen (3)\n최고 점수 · 끝나면 타이틀로"];
+  record  [label="RecordScreen (3)\n최근 기록 · 끝나면 타이틀로"];
+  collect [label="CollectionsScreen (5)\n수집 · 업적 · 끝나면 타이틀로"];
+  end     [label="종료 (0)", shape=doublecircle, width=0.6, fixedsize=true];
+  { rank=same; score; high; record; collect; end; }
+
+  start -> title;
+  title -> game    [label="Play (1인)"];
+  title -> game2   [label="Play (← →로 2인 선택)"];
+  title -> high    [label="High scores\n(scoreOption 0)"];
+  title -> record  [label="Recent records\n(scoreOption 1)"];
+  title -> collect [label="Collections"];
+  title -> end     [label="Exit"];
+
+  game -> receipt  [label="레벨 클리어"];
+  receipt -> game  [label="다음 레벨"];
+  game2 -> receipt2 [label="레벨 클리어"];
+  receipt2 -> game2 [label="다음 레벨"];
+
+  game  -> score [label="목숨 0 또는\n레벨 7 클리어"];
+  game2 -> score [label="둘 다 목숨 0 또는\n레벨 7 클리어"];
+  game  -> title [label="일시정지 메뉴에서\n타이틀로", style=dashed, constraint=false];
+  game2 -> title [label="일시정지 메뉴에서\n타이틀로", style=dashed, constraint=false];
+
+}

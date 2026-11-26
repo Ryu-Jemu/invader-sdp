@@ -1,0 +1,56 @@
+# AUTHORS
+
+이 저장소의 코드를 쓴 사람들입니다. 이름은 과목 당시 공개 README의 팀 표에 적힌 표기를 따릅니다. GitHub 계정은 커밋 기록과 같은 표에서 확인한 것으로, 현재 계정 이름을 적었습니다.
+이름과 계정을 한 줄씩 짝지어 적지 않은 것은 원래 표에도 확실하지 않은 대응이 있기 때문입니다.
+계정의 커밋별 기여는 `git log`와 `git shortlog -sn`으로 볼 수 있습니다.
+
+## 원작 (2013)
+
+- Roberto Izquierdo Amo — @RobertoIA
+
+## 과목 운영 (2024-2)
+
+- 강사: Scott Uk-Jin Lee — @scottukjinlee
+- 조교: Jeongbin Park — @dev-jjjjjeong-bin, Joonwoo Lee — @PurpleBananass
+
+## 팀별 기여자 (2024-2)
+
+### 1. Inventory — 아이템
+- 이름: 이승진, 이은규, 주영훈, 이예림, 이채현, 김정민, 김민환
+- 계정: @ise-e, @eungyu04, @JuYeongHun, @LEE-YELIM, @dlcogus0919, @KIM-JEONGMIN0630, @kmh041015
+
+### 2. Enemy — 플레이어·적 다양화
+- 이름: Gyeongju Kim, Jaemin Kwak, Yujun Kim, Jeongwoo Kim, Jimin Jang, SengHyun Hyun, Geonyeop Na
+- 계정: @Dream-no24, @depave, @this-yujunkim, @gmvolt, @Jangjimin9766, @HSHyun, @NaJhinY
+
+### 3. Starter — 메인 메뉴
+- 이름: 오상영, 이재혁, 이현배, 홍준화, 길유빈, 정태영, 조세빈
+- 계정: @hello-osy, @ahgka, @hyeonbae438, @Junehwa9798, @studio-yb, @taeyoung24, @Wimogg
+
+### 4. whatever — 2인 모드
+- 이름: 장선우, 김윤진, 이명진, Binderiya, Enkhjin, Ilham
+- 계정: @duris20010511, @yj677, @Yor1ik, @binderyamb1214, @Enkhjin25, @Failzuma
+
+### 5. Nice HUD — 게임 HUD
+- 이름: DongWon Lee, SeungYun Kim, SooMin Lee, HyunWoo Lee, MinSeo Jo, JeSung Ko, SaeUm Jung
+- 계정: @DongWonLee2, @yunsful, @sml-logs, @LeeHyunWoo02, @min5421, @kojesung, @aeioiie
+
+### 6. Sound Operator — 효과음·BGM
+- 이름: 강민석, 이재욱, 박성빈, 하성우, 조예나, 오가연, 강성민
+- 계정: @Kang-Minseokk, @limulu-k, @SeongbinPark82, @sw02020, @YenaCho, @yena0, @GAYEON-OH, @seongmin0244
+
+### 7. Clove — 기록·업적
+- 이름: Seok Minjun, Han Junhyeok, Ryu Jemu (류제무), Song Ujin, Seo Dongjun, Han Ryunheon
+- 계정: @SEOKMINJUN, @Junhyeok1000, @Ryu-Jemu (과목 당시 @RyuJeMu), @woojinss, @DongjunSuh923, @HanRH99
+
+### 8. CtrlS — 재화·상점
+- 이름: Suhyun Noh, Ikju Kwon, Seoyoung Lee, Minjae Koo, Chaeyoon Shin, Uichan Jung
+- 계정: @suhynnoh, @Amarok121, @Geguuuul, @Koominjae, @PseudoCardiac, @wjddml
+
+### 9. International — 레벨 디자인
+- 계정: @Guicha, @Bienasss, @AaykeN, @Mrreyleo
+
+## 그 밖의 기여
+
+- 이전 학기 과목 원본: @okinawaa
+- 공개 정리(2026): 류제무 (@Ryu-Jemu). AI 도구 Claude의 도움을 받았고, 해당 커밋에 `Co-Authored-By`로 표기했습니다.
