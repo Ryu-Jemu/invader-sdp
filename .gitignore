@@ -6,8 +6,8 @@ build/
 # IntelliJ IDEA / Eclipse / VS Code
 .idea/
 *.iml
-out/
-bin/
+/out/
+/bin/
 .classpath
 .project
 .settings/
