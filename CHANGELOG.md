@@ -10,6 +10,7 @@
 - `tools/assetgen`: 효과음 16종, BGM 3곡, 레벨 배경 7장을 고정 시드로 생성하는 도구와 `./gradlew generateAssets` 태스크
 - 번들 폰트 Press Start 2P(SIL OFL 1.1)와 라이선스 문서
 - `AssetSmokeTest`: 모든 소리·배경·폰트가 추가 디코더 없이 읽히는지 확인
+- `SoundManagerConcurrencyTest`: 여러 스레드가 동시에 처음 호출해도 소리 표가 온전한지 확인
 - 문서: README, NOTICE, AUTHORS, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, `docs/`(구조, 기능, 에셋, 트러블슈팅, 설계 결정)
 - 다이어그램: 시스템 구조, 화면 전환, 게임 루프(라이트·다크, 원본·SVG·PNG, 근거표)
 - GitHub 이슈 템플릿, PR 템플릿, CI(JDK 21·22에서 테스트와 빌드)
@@ -22,6 +23,9 @@
 - 폰트가 없을 때 Serif 대신 Monospaced를 쓰게 했습니다. 일반 글자 크기는 14에서 12로 줄였습니다.
 - `DrawManagerImpl.drawScore2`를 `drawScore`로 바꿨습니다.
 - 주석의 팀·개인 태그를 지우고 설명만 남겼습니다.
+
+### 수정
+- 게임 시작 직후 통계 스케줄러 스레드와 메인 스레드가 `SoundManager`를 동시에 만들면서 게임 BGM이 빠지거나 예외가 나던 문제를 고쳤습니다(`getInstance()` 동기화, 회귀 테스트 추가).
 
 ### 삭제
 - 재배포 허락을 확인할 수 없는 제3자 에셋(효과음·BGM·배경·폰트)
