@@ -3,16 +3,17 @@ plugins {
     id "edu.sc.seis.launch4j" version "3.0.6"
 }
 
-group 'org.invaders-sdp'
-version '0.0'
+group 'io.github.ryujemu'
+version '1.0.0'
 mainClassName = 'engine.Core'
 
 repositories {
     mavenCentral()
 }
 
-launch4j{
+launch4j {
     mainClassName = 'engine.Core'
+    outfile = 'arcade-shooter-sdp.exe'
 }
 
 sourceSets {
@@ -29,10 +30,24 @@ sourceSets {
             srcDirs = ['test']
         }
     }
+    // Generator for the audio and background assets in res/ (see docs/assets.md).
+    tools {
+        java {
+            srcDirs = ['tools/assetgen/src']
+        }
+    }
 }
+
+tasks.register('generateAssets', JavaExec) {
+    group = 'assets'
+    description = 'Regenerates res/audio and res/backgrounds from code (deterministic).'
+    classpath = sourceSets.tools.runtimeClasspath
+    mainClass = 'assetgen.AssetGen'
+    args = [file('res').absolutePath]
+}
+
 dependencies {
-    //Test
-    testImplementation 'com.tagtraum:ffsampledsp-complete:0.9.53'
+    // Test
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
@@ -41,8 +56,7 @@ dependencies {
     testImplementation 'org.mockito:mockito-core:5.5.0'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.5.0'
 
-    //Main
-    implementation 'com.tagtraum:ffsampledsp-complete:0.9.53'
+    // Main
     compileOnly 'org.projectlombok:lombok:1.18.34'
     annotationProcessor 'org.projectlombok:lombok:1.18.34'
 }

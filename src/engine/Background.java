@@ -43,17 +43,16 @@ public class Background {
         this.offsetUpdateInterval = 0;
     }
 
+    /** Number of level backgrounds in res/backgrounds (level-1.png ... level-7.png). */
+    private static final int BACKGROUND_COUNT = 7;
+
     public static List<String> levelBackgrounds;
     // Static block to initialize levelBackgrounds
     static {
         levelBackgrounds = new ArrayList<>();
-        levelBackgrounds.add("/backgrounds/background_level_1.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_2.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_3.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_4.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_5.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_6.jpg");
-        levelBackgrounds.add("/backgrounds/background_level_7.jpg");
+        for (int level = 1; level <= BACKGROUND_COUNT; level++) {
+            levelBackgrounds.add("/backgrounds/level-" + level + ".png");
+        }
     }
     // Static method to get background image stream
     public static InputStream getBackgroundImageStream(int levelIndex) {

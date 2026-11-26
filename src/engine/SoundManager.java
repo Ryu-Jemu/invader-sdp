@@ -50,11 +50,11 @@ public class SoundManager {
                 String[] data = line.split(";");
                 if(data[0].equals("es")){
                     ESFiles.add(idx, new String[] {data[1], data[2], data[3]});
-                    this.presetEffectSound(ESFiles.get(idx)[0], "Sound.assets/ES/"+ ESFiles.get(idx)[1], Float.parseFloat(ESFiles.get(idx)[2]));
+                    this.presetEffectSound(ESFiles.get(idx)[0], "audio/sfx/"+ ESFiles.get(idx)[1], Float.parseFloat(ESFiles.get(idx)[2]));
                     idx += 1;
                 }else if(data[0].equals("bgm")){
                     BGMFiles.add(idy, new String[] {data[1], data[2], data[3]});
-                    this.preloadBGM(BGMFiles.get(idy)[0], "Sound.assets/BGM/"+ BGMFiles.get(idy)[1], Float.parseFloat(BGMFiles.get(idy)[2]));
+                    this.preloadBGM(BGMFiles.get(idy)[0], "audio/bgm/"+ BGMFiles.get(idy)[1], Float.parseFloat(BGMFiles.get(idy)[2]));
                     idy += 1;
                 }
             }

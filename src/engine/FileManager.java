@@ -33,6 +33,8 @@ public final class FileManager {
 	private static FileManager instance;
 	/** Application logger. */
 	private static Logger logger;
+	/** Pixel font bundled under the SIL Open Font License (see res/fonts/OFL.txt). */
+	private static final String FONT_PATH = "fonts/PressStart2P-Regular.ttf";
 	/** Max number of high scores. */
 	private static final int MAX_SCORES = 7;
 	/** Max number of recent recorded scores / Team Clove */
@@ -116,13 +118,13 @@ public final class FileManager {
 
 		try {
 			inputStream = FileManager.class.getClassLoader()
-					.getResourceAsStream("font.ttf");
+					.getResourceAsStream(FONT_PATH);
 			if (inputStream != null) {
 				font = Font.createFont(Font.TRUETYPE_FONT, inputStream).deriveFont(size);
 			} else {
-				// Set as default font, if inputStream is null
-				System.out.println("Custom font not found, applying default font.");
-				font = new Font("Serif", Font.PLAIN, (int) size); // Set as "Serif"
+				// Fall back to a built-in font so the game still runs without res/fonts.
+				logger.warning("Font " + FONT_PATH + " not found, using Monospaced.");
+				font = new Font(Font.MONOSPACED, Font.BOLD, Math.round(size));
 			}
 		} finally {
 			if (inputStream != null)

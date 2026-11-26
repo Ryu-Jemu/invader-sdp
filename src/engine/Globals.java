@@ -9,6 +9,8 @@ import java.util.logging.Logger;
 
 public class Globals {
     //Settings
+    /** Name shown in the window title and on the title screen. */
+    public static final String GAME_TITLE = "ARCADE SHOOTER";
     /** Width of current screen. */
     public static final int WIDTH = 630;
     /** Height of current screen. */

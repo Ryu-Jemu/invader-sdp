@@ -41,7 +41,7 @@ public class Frame extends JFrame {
 		Insets insets = getInsets();
 		this.width = width - insets.left - insets.right;
 		this.height = height - insets.top + insets.bottom;
-		setTitle("Invaders");
+		setTitle(Globals.GAME_TITLE);
 
 		addKeyListener(Globals.getInputManager());
 	}

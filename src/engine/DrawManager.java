@@ -162,8 +162,9 @@ public class DrawManager {
 			fileManager.loadSprite(spriteMap);
 			logger.info("Finished loading the sprites.");
 
-			// Font loading.
-			fontRegular = fileManager.loadFont(14f);
+			// Font loading. The bundled pixel font is monospaced and wide,
+			// so the regular size keeps the longest menu line inside the window.
+			fontRegular = fileManager.loadFont(12f);
 			fontBig = fileManager.loadFont(24f);
 			logger.info("Finished loading the fonts.");
 
@@ -354,7 +355,7 @@ public class DrawManager {
 	 *            Screen to draw on.
 	 */
 	public void drawTitle(final Screen screen) {
-		String titleString = "Invaders";
+		String titleString = Globals.GAME_TITLE;
 		String instructionsString =
 				"select with w+s / arrows, confirm with space";
 
