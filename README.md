@@ -8,14 +8,14 @@ Java Swing으로 만든 2D 레트로 슈팅 게임입니다. 2024년 2학기 대
 
 | 저장소 | 설명 |
 |---|---|
-| **Ryu-Jemu/arcade-shooter-sdp** (이 저장소) | 공개용으로 정리한 최종본 |
+| **Ryu-Jemu/invader-sdp** (이 저장소) | 공개용으로 정리한 최종본 |
 | [RobertoIA/Invaders](https://github.com/RobertoIA/Invaders) | 2013년 원작. 이 코드의 출발점 |
 | [dev-jjjjjeong-bin/Invaders-SDP](https://github.com/dev-jjjjjeong-bin/Invaders-SDP) | 과목에서 쓴 공통 원본 저장소 |
-| [Ryu-Jemu/invader-sdp](https://github.com/Ryu-Jemu/invader-sdp) | 정리 전 이력을 보관한 이전 저장소(읽기 전용) |
 
 ## 이름의 뜻
 
-`arcade-shooter-sdp`는 "아케이드 슈팅 게임 + SDP(Software Development Practices, 소프트웨어개발실습)"입니다. 특정 상용 게임의 이름이나 상표를 쓰지 않으려고 장르 이름을 붙였습니다.
+- `arcade-shooter-sdp`는 "아케이드 슈팅 게임 + SDP(Software Development Practices, 소프트웨어개발실습)"라는 뜻입니다. 특정 상용 게임의 이름이나 상표를 쓰지 않으려고 장르 이름을 붙였습니다. 프로젝트·빌드 이름(`rootProject.name`)과 게임 화면 제목(ARCADE SHOOTER)이 이 이름을 따릅니다.
+- 저장소 주소 `invader-sdp`는 이 프로젝트를 개인 계정에 처음 올릴 때 만든 주소입니다. 기존 링크가 깨지지 않도록 그대로 두었습니다.
 
 ## 개요
 
@@ -62,8 +62,8 @@ Java Swing으로 만든 2D 레트로 슈팅 게임입니다. 2024년 2학기 대
 필요한 것은 JDK 21 이상입니다. Gradle은 래퍼(`gradlew`)가 내려받으므로 따로 설치하지 않아도 됩니다. 외부 서비스, API 키, 비용도 필요 없습니다.
 
 ```bash
-git clone https://github.com/Ryu-Jemu/arcade-shooter-sdp.git
-cd arcade-shooter-sdp
+git clone https://github.com/Ryu-Jemu/invader-sdp.git
+cd invader-sdp
 ./gradlew run
 ```
 

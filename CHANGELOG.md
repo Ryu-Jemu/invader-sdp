@@ -2,7 +2,7 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
-## [1.0.0] - 공개일 미정
+## [1.0.0] - 2026-11-26
 
 2024년 과목 프로젝트를 학습·열람용으로 처음 공개한 판입니다. 과목 종료 시점의 코드(정리 전 마지막 커밋 `fe8a54b`)와 비교해 달라진 점을 적습니다.
 
@@ -40,6 +40,6 @@
 - 제3자 에셋, 빌드 산출물, IDE 설정, 팀 내부 문서(개인정보 포함)를 모든 커밋에서 지웠습니다.
 - 커밋 메시지의 이슈 트래커 번호(`KAN-n`), PR 번호(`#n`), 내부 조직·브랜치 이름을 중립 표현으로 바꿨습니다.
 
-그래서 과거 커밋의 코드와 메시지 속 이름은 현재 이름과 다를 수 있습니다. 정리 전 이력은 [Ryu-Jemu/invader-sdp](https://github.com/Ryu-Jemu/invader-sdp)에 읽기 전용으로 남아 있습니다.
+그래서 과거 커밋의 코드와 메시지 속 이름은 현재 이름과 다를 수 있습니다. 이 저장소는 같은 주소(`Ryu-Jemu/invader-sdp`)에서 정리 전 이력을 정리된 이력으로 바꿔 올렸고, 기본 브랜치를 `develop`에서 `main`으로 바꿨습니다. 정리 전의 `develop`·`master` 브랜치와 `1.0` 태그는 지웠습니다.
 
-[1.0.0]: https://github.com/Ryu-Jemu/arcade-shooter-sdp/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Ryu-Jemu/invader-sdp/releases/tag/v1.0.0
