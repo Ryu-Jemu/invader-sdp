@@ -5,10 +5,6 @@ import javax.sound.sampled.AudioFileFormat;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
-import java.awt.Color;
-import java.awt.Graphics2D;
-import java.awt.RadialGradientPaint;
-import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -206,7 +202,7 @@ public final class AssetGen {
 	// ------------------------------------------------------------------
 
 	static double midi(final int note) {
-		return 440.0 * Math.pow(2, (note - 69) / 12.0);
+		return 440.0 * StrictMath.pow(2, (note - 69) / 12.0);
 	}
 
 	static double[] buffer(final double seconds) {
@@ -228,9 +224,9 @@ public final class AssetGen {
 		double phase = 0;
 		for (int i = 0; i < len && from + i < buf.length; i++) {
 			double t = i / RATE;
-			double f = f0 * Math.pow(f1 / f0, t / dur);
+			double f = f0 * StrictMath.pow(f1 / f0, t / dur);
 			phase += f / RATE;
-			double p = phase - Math.floor(phase);
+			double p = phase - StrictMath.floor(phase);
 			double v;
 			switch (wave) {
 			case SQUARE:
@@ -243,7 +239,7 @@ public final class AssetGen {
 				v = 2 * p - 1;
 				break;
 			default:
-				v = Math.sin(2 * Math.PI * p);
+				v = StrictMath.sin(2 * Math.PI * p);
 			}
 			buf[from + i] += v * amp * envelope(t, dur, attack, release);
 		}
@@ -264,7 +260,7 @@ public final class AssetGen {
 				v = rnd.nextDouble() * 2 - 1;
 			}
 			double t = i / RATE;
-			double fade = Math.pow(1 - t / dur, 2);
+			double fade = StrictMath.pow(1 - t / dur, 2);
 			buf[from + i] += v * amp * fade * envelope(t, dur, 0.001, 0.005);
 		}
 	}
@@ -317,29 +313,35 @@ public final class AssetGen {
 	static BufferedImage background(final int level) {
 		int w = BG_WIDTH;
 		int h = BG_HEIGHTS[level - 1];
-		Color top = new Color(BG_PALETTE[level - 1][0]);
-		Color bottom = new Color(BG_PALETTE[level - 1][1]);
+		int top = BG_PALETTE[level - 1][0];
+		int bottom = BG_PALETTE[level - 1][1];
 		Random rnd = new Random(100 + level);
-
-		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-		Graphics2D g = img.createGraphics();
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		int[] px = new int[w * h];
 
 		// Vertical gradient in 8px bands keeps the PNG small.
-		for (int y = 0; y < h; y += 8) {
-			g.setColor(mix(top, bottom, (double) y / h));
-			g.fillRect(0, y, w, 8);
+		for (int y = 0; y < h; y++) {
+			int band = mix(top, bottom, (double) (y / 8 * 8) / h);
+			for (int x = 0; x < w; x++) {
+				px[y * w + x] = band;
+			}
 		}
 
-		// Two soft glows give each level a distinct tint.
+		// Two soft glows give each level a distinct tint. Computed per pixel with
+		// plain arithmetic (no Java2D) so the output is identical on every platform.
+		int glowColor = brighter(bottom);
 		for (int i = 0; i < 2; i++) {
-			float cx = rnd.nextInt(w);
-			float cy = rnd.nextInt(h);
-			float radius = 220 + rnd.nextInt(260);
-			Color glow = new Color(bottom.getRed(), bottom.getGreen(), bottom.getBlue(), 70);
-			g.setPaint(new RadialGradientPaint(cx, cy, radius, new float[] {0f, 1f},
-					new Color[] {brighter(glow), new Color(0, 0, 0, 0)}));
-			g.fillOval((int) (cx - radius), (int) (cy - radius), (int) radius * 2, (int) radius * 2);
+			int cx = rnd.nextInt(w);
+			int cy = rnd.nextInt(h);
+			int radius = 220 + rnd.nextInt(260);
+			for (int y = Math.max(0, cy - radius); y < Math.min(h, cy + radius); y++) {
+				for (int x = Math.max(0, cx - radius); x < Math.min(w, cx + radius); x++) {
+					double d = Math.sqrt((double) (x - cx) * (x - cx) + (double) (y - cy) * (y - cy));
+					if (d < radius) {
+						double alpha = 0.27 * (1 - d / radius);
+						px[y * w + x] = mix(px[y * w + x], glowColor, alpha);
+					}
+				}
+			}
 		}
 
 		// Stars: mostly single pixels, a few larger ones with a cross flare.
@@ -348,29 +350,45 @@ public final class AssetGen {
 			int x = rnd.nextInt(w);
 			int y = rnd.nextInt(h);
 			int lum = 90 + rnd.nextInt(166);
-			g.setColor(new Color(lum, lum, Math.min(255, lum + 20)));
+			int star = (lum << 16) | (lum << 8) | Math.min(255, lum + 20);
 			if (rnd.nextInt(40) == 0) {
-				g.fillRect(x - 1, y - 1, 3, 3);
-				g.setColor(new Color(lum, lum, lum, 90));
-				g.drawLine(x - 4, y, x + 4, y);
-				g.drawLine(x, y - 4, x, y + 4);
+				for (int k = -4; k <= 4; k++) {
+					blend(px, w, h, x + k, y, star, 0.35);
+					blend(px, w, h, x, y + k, star, 0.35);
+				}
+				for (int dy = -1; dy <= 1; dy++) {
+					for (int dx = -1; dx <= 1; dx++) {
+						blend(px, w, h, x + dx, y + dy, star, 1);
+					}
+				}
 			} else {
-				g.fillRect(x, y, 1, 1);
+				blend(px, w, h, x, y, star, 1);
 			}
 		}
-		g.dispose();
+
+		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+		img.setRGB(0, 0, w, h, px, 0, w);
 		return img;
 	}
 
-	static Color mix(final Color a, final Color b, final double t) {
-		return new Color(
-				(int) Math.round(a.getRed() + (b.getRed() - a.getRed()) * t),
-				(int) Math.round(a.getGreen() + (b.getGreen() - a.getGreen()) * t),
-				(int) Math.round(a.getBlue() + (b.getBlue() - a.getBlue()) * t));
+	static void blend(final int[] px, final int w, final int h, final int x, final int y,
+			final int rgb, final double alpha) {
+		if (x >= 0 && y >= 0 && x < w && y < h) {
+			px[y * w + x] = mix(px[y * w + x], rgb, alpha);
+		}
 	}
 
-	static Color brighter(final Color c) {
-		return new Color(Math.min(255, c.getRed() + 40), Math.min(255, c.getGreen() + 40),
-				Math.min(255, c.getBlue() + 60), c.getAlpha());
+	/** Linear blend of two 0xRRGGBB colours; t = 0 gives a, t = 1 gives b. */
+	static int mix(final int a, final int b, final double t) {
+		int r = (int) Math.round(((a >> 16) & 0xff) + (((b >> 16) & 0xff) - ((a >> 16) & 0xff)) * t);
+		int g = (int) Math.round(((a >> 8) & 0xff) + (((b >> 8) & 0xff) - ((a >> 8) & 0xff)) * t);
+		int bl = (int) Math.round((a & 0xff) + ((b & 0xff) - (a & 0xff)) * t);
+		return (r << 16) | (g << 8) | bl;
+	}
+
+	static int brighter(final int c) {
+		return (Math.min(255, ((c >> 16) & 0xff) + 40) << 16)
+				| (Math.min(255, ((c >> 8) & 0xff) + 40) << 8)
+				| Math.min(255, (c & 0xff) + 60);
 	}
 }
