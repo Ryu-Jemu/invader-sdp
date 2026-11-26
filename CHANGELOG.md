@@ -32,6 +32,7 @@
 - mp3 디코딩용 의존성 `ffsampledsp`
 - 쓰이지 않는 코드: `EncryptionSupport`, `BulletPool`, `AddSign`, 디버그용 그리기·출력 메서드, 주석 처리된 코드 블록
 - 과목 운영 파일: 팀 요구사항 문서(`requirements/`), CODEOWNERS, Slack 알림 워크플로, 커밋 메시지 템플릿
+- 옛 CI 워크플로 `build.yml`(Oracle JDK 22로 Windows exe를 만들어 올리던 것). 테스트와 빌드는 `ci.yml`이 맡습니다.
 
 ### 히스토리 정리 안내
 공개 전에 커밋 이력을 다음과 같이 다시 썼습니다. 그래서 과거 커밋의 해시는 원래 저장소와 다릅니다.
